@@ -1,7 +1,7 @@
 # Proof Atlas: *Pairwise distortion distribution for compression and quantization*
 
 [![Verify Lean claims](https://github.com/electronjoe/pdd_quantization_proof_atlas/actions/workflows/verify-lean.yml/badge.svg)](https://github.com/electronjoe/pdd_quantization_proof_atlas/actions/workflows/verify-lean.yml)
-[![Publish Proof Atlas](https://github.com/electronjoe/pdd_quantization_proof_atlas/actions/workflows/github-pages.yml/badge.svg)](https://github.com/electronjoe/pdd_quantization_proof_atlas/actions/workflows/github-pages.yml)
+[![Publish Proof Atlas](https://github.com/electronjoe/pdd_quantization_proof_atlas/actions/workflows/pages.yml/badge.svg)](https://github.com/electronjoe/pdd_quantization_proof_atlas/actions/workflows/pages.yml)
 
 **Live Proof Atlas Explorer & Dashboard:** <https://electronjoe.github.io/pdd_quantization_proof_atlas/>
 **Bound Manuscript Edition:** C. Nuzman, J. Chae, K. R. Mestav, and U. Mitra, *Pairwise distortion distribution for compression and quantization*, [arXiv:2611.11967v1](https://arxiv.org/abs/2611.11967v1) (Nov 2026; bound TeX source `main_2026_v5_sign_corrected.tex`).
