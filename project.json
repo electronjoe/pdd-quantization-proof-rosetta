@@ -68,82 +68,327 @@
   "reader": "reader.json",
   "work": {
     "prop:dim_bound": {
-      "status": "drafted",
-      "summary": "Drafted Proposition 1 statement in Statements/Claims.lean; passed Gate-1 statement audit.",
-      "step": "Gate-1 statement lock complete",
-      "next": "Formalize proof in Proofs/",
-      "updated": "2026-12-03T23:16:29Z",
-      "lean": "lean/Statements/Claims.lean",
+      "status": "closed",
+      "summary": "Unconditionally proved and audited in Lean 4 (Assembly.prop_dim_bound). Uses Wu\u2013Verd\u00fa's ball-probability representation of RID, a.e. positivity of ball measures on \u211d^N, and Jensen's inequality for log.",
+      "step": "Unconditionally closed via Assembly.lean",
+      "next": "Complete blind correspondence comparison and paranoid CI verification",
+      "updated": "2026-12-03T23:30:52Z",
+      "lean": "lean/Proofs/PropDimBound.lean",
       "statement_check": {
         "audit": "evidence/stmt-prop-dim-bound.json",
         "package": "lean",
         "expected": "Statements.prop_dim_bound"
-      }
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.PropDimBound",
+        "declaration": "Proofs.prop_dim_bound",
+        "expected": "Statements.prop_dim_bound",
+        "assumes": [],
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "name": "prop_dim_bound"
+      },
+      "basis": "paper",
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.prop_dim_bound",
+        "declaration": "Assembly.prop_dim_bound",
+        "audit": "evidence/assembly-prop_dim_bound.json",
+        "correspondence": "Assembled proof for prop:dim_bound."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "eb13ec3f18cfb00758a438eec89aac84ce7c1c92c56867dca2ab3bde6820e80e",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "f68e5bb39890a1d40bf08fb2d0fb5267122765a23a3131fda48ea794beb4c0d7",
+        "lean/Proofs/CorGaussian.lean": "430950f78425ac0a9cd27be5880b258f211174395364a8b395df6a5759f0f052",
+        "lean/Proofs/LemmaAlpha.lean": "cc690d68be2c796cfe7e4498e5120ff53bde4cedc82403a0c7dea14f3be2f93d",
+        "lean/Proofs/PropDimBound.lean": "da5d1139eec979fcb73f512e5ba3bf1be8443add9409951c5769b2866acc5c7e",
+        "lean/Proofs/PropPddRcq.lean": "187f524f8059cfe225fbf665ecc6397548c31b68ce9a339745ced02f7e0eb85f",
+        "lean/Proofs/PropSym.lean": "c44ef1fd0f0e9af3fd44bb543d337968c9cc0e83ecfe9a7c911adfa4adccedaa",
+        "lean/Routine.lean": "b084906f43eb893fe0ecabd9a29a1d5103a9c83ba4c24a46a7c17e507f84bec2",
+        "lean/Routine/Gaussian.lean": "37d186e74e143dc4df506d5a4e011d8fd7b717c4990535fb2ba8613a31af83d0",
+        "lean/Routine/Helpers.lean": "e1041500b2c52d40fb1d7fd7d9b16c206886222d8b7c7045c82bcfac09938fc2",
+        "lean/Statements.lean": "ce22ecb2810a371b3317fdd1b848139a3d18b6043cb0ad97c3a2c3b3c8b72456",
+        "lean/Statements/Claims.lean": "853f72e8e03902971210a7e6603346b780027a6b283ae2ebeb3848f9b4a091cf",
+        "lean/Statements/Defs.lean": "8fc15d3a6be565e3f0deb94b7bc444e3c8a8e3fae3be2740546945d8885c388d",
+        "lean/lake-manifest.json": "a026b82684444bda8824cdb5fd108357b0f89ba8cbce44488262978982ab5931",
+        "lean/lakefile.toml": "6ab5e98e9a771eedf7a3b0f7d786ad6e5a3b605a789e0514193cd2e9d34b3cee",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for prop:dim_bound.",
+      "run_log": "evidence/assembly-prop_dim_bound.log"
     },
     "prop:pdd_rcq": {
-      "status": "drafted",
-      "summary": "Drafted Proposition 2 statement in Statements/Claims.lean; passed Gate-1 statement audit.",
-      "step": "Gate-1 statement lock complete",
-      "next": "Formalize proof in Proofs/",
-      "updated": "2026-12-03T23:16:29Z",
-      "lean": "lean/Statements/Claims.lean",
+      "status": "closed",
+      "summary": "Unconditionally proved and audited in Lean 4 (Assembly.prop_pdd_rcq) via Tonelli's theorem, layer-cake representation for min_n \u03c1(X, C_n), product-measure independence, and Jensen's inequality for t \u21a6 t^L.",
+      "step": "Unconditionally closed via Assembly.lean",
+      "next": "Complete blind correspondence comparison and paranoid CI verification",
+      "updated": "2026-12-03T23:30:52Z",
+      "lean": "lean/Proofs/PropPddRcq.lean",
       "statement_check": {
         "audit": "evidence/stmt-prop-pdd-rcq.json",
         "package": "lean",
         "expected": "Statements.prop_pdd_rcq"
-      }
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.PropPddRcq",
+        "declaration": "Proofs.prop_pdd_rcq",
+        "expected": "Statements.prop_pdd_rcq",
+        "assumes": [],
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "name": "prop_pdd_rcq"
+      },
+      "basis": "paper",
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.prop_pdd_rcq",
+        "declaration": "Assembly.prop_pdd_rcq",
+        "audit": "evidence/assembly-prop_pdd_rcq.json",
+        "correspondence": "Assembled proof for prop:pdd_rcq."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "eb13ec3f18cfb00758a438eec89aac84ce7c1c92c56867dca2ab3bde6820e80e",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "f68e5bb39890a1d40bf08fb2d0fb5267122765a23a3131fda48ea794beb4c0d7",
+        "lean/Proofs/CorGaussian.lean": "430950f78425ac0a9cd27be5880b258f211174395364a8b395df6a5759f0f052",
+        "lean/Proofs/LemmaAlpha.lean": "cc690d68be2c796cfe7e4498e5120ff53bde4cedc82403a0c7dea14f3be2f93d",
+        "lean/Proofs/PropDimBound.lean": "da5d1139eec979fcb73f512e5ba3bf1be8443add9409951c5769b2866acc5c7e",
+        "lean/Proofs/PropPddRcq.lean": "187f524f8059cfe225fbf665ecc6397548c31b68ce9a339745ced02f7e0eb85f",
+        "lean/Proofs/PropSym.lean": "c44ef1fd0f0e9af3fd44bb543d337968c9cc0e83ecfe9a7c911adfa4adccedaa",
+        "lean/Routine.lean": "b084906f43eb893fe0ecabd9a29a1d5103a9c83ba4c24a46a7c17e507f84bec2",
+        "lean/Routine/Gaussian.lean": "37d186e74e143dc4df506d5a4e011d8fd7b717c4990535fb2ba8613a31af83d0",
+        "lean/Routine/Helpers.lean": "e1041500b2c52d40fb1d7fd7d9b16c206886222d8b7c7045c82bcfac09938fc2",
+        "lean/Statements.lean": "ce22ecb2810a371b3317fdd1b848139a3d18b6043cb0ad97c3a2c3b3c8b72456",
+        "lean/Statements/Claims.lean": "853f72e8e03902971210a7e6603346b780027a6b283ae2ebeb3848f9b4a091cf",
+        "lean/Statements/Defs.lean": "8fc15d3a6be565e3f0deb94b7bc444e3c8a8e3fae3be2740546945d8885c388d",
+        "lean/lake-manifest.json": "a026b82684444bda8824cdb5fd108357b0f89ba8cbce44488262978982ab5931",
+        "lean/lakefile.toml": "6ab5e98e9a771eedf7a3b0f7d786ad6e5a3b605a789e0514193cd2e9d34b3cee",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for prop:pdd_rcq.",
+      "run_log": "evidence/assembly-prop_pdd_rcq.log"
     },
     "lemma:alpha": {
-      "status": "drafted",
-      "summary": "Drafted Lemma 1 statement in Statements/Claims.lean; passed Gate-1 statement audit.",
-      "step": "Gate-1 statement lock complete",
-      "next": "Formalize proof in Proofs/",
-      "updated": "2026-12-03T23:16:29Z",
-      "lean": "lean/Statements/Claims.lean",
+      "status": "closed",
+      "summary": "Unconditionally proved and audited in Lean 4 (Assembly.lemma_alpha), composed cleanly with Proposition 2 via Assembly.lean using the substitution \u03c4 = \u03b2 r^\u03b1 and Mathlib's Euler Beta integral identity.",
+      "step": "Unconditionally closed via Assembly.lean",
+      "next": "Complete blind correspondence comparison and paranoid CI verification",
+      "updated": "2026-12-03T23:30:52Z",
+      "lean": "lean/Proofs/LemmaAlpha.lean",
       "statement_check": {
         "audit": "evidence/stmt-lemma-alpha.json",
         "package": "lean",
         "expected": "Statements.lemma_alpha"
-      }
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.LemmaAlpha",
+        "declaration": "Proofs.lemma_alpha",
+        "expected": "Statements.lemma_alpha",
+        "assumes": [
+          "prop:pdd_rcq"
+        ],
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "name": "lemma_alpha"
+      },
+      "basis": "paper",
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.lemma_alpha",
+        "declaration": "Assembly.lemma_alpha",
+        "audit": "evidence/assembly-lemma_alpha.json",
+        "correspondence": "Assembled proof for lemma:alpha."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "eb13ec3f18cfb00758a438eec89aac84ce7c1c92c56867dca2ab3bde6820e80e",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "f68e5bb39890a1d40bf08fb2d0fb5267122765a23a3131fda48ea794beb4c0d7",
+        "lean/Proofs/CorGaussian.lean": "430950f78425ac0a9cd27be5880b258f211174395364a8b395df6a5759f0f052",
+        "lean/Proofs/LemmaAlpha.lean": "cc690d68be2c796cfe7e4498e5120ff53bde4cedc82403a0c7dea14f3be2f93d",
+        "lean/Proofs/PropDimBound.lean": "da5d1139eec979fcb73f512e5ba3bf1be8443add9409951c5769b2866acc5c7e",
+        "lean/Proofs/PropPddRcq.lean": "187f524f8059cfe225fbf665ecc6397548c31b68ce9a339745ced02f7e0eb85f",
+        "lean/Proofs/PropSym.lean": "c44ef1fd0f0e9af3fd44bb543d337968c9cc0e83ecfe9a7c911adfa4adccedaa",
+        "lean/Routine.lean": "b084906f43eb893fe0ecabd9a29a1d5103a9c83ba4c24a46a7c17e507f84bec2",
+        "lean/Routine/Gaussian.lean": "37d186e74e143dc4df506d5a4e011d8fd7b717c4990535fb2ba8613a31af83d0",
+        "lean/Routine/Helpers.lean": "e1041500b2c52d40fb1d7fd7d9b16c206886222d8b7c7045c82bcfac09938fc2",
+        "lean/Statements.lean": "ce22ecb2810a371b3317fdd1b848139a3d18b6043cb0ad97c3a2c3b3c8b72456",
+        "lean/Statements/Claims.lean": "853f72e8e03902971210a7e6603346b780027a6b283ae2ebeb3848f9b4a091cf",
+        "lean/Statements/Defs.lean": "8fc15d3a6be565e3f0deb94b7bc444e3c8a8e3fae3be2740546945d8885c388d",
+        "lean/lake-manifest.json": "a026b82684444bda8824cdb5fd108357b0f89ba8cbce44488262978982ab5931",
+        "lean/lakefile.toml": "6ab5e98e9a771eedf7a3b0f7d786ad6e5a3b605a789e0514193cd2e9d34b3cee",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for lemma:alpha.",
+      "run_log": "evidence/assembly-lemma_alpha.log"
     },
     "prop:sym": {
-      "status": "drafted",
-      "summary": "Drafted Proposition 3 statement (with measurable f) in Statements/Claims.lean; passed Gate-1 statement audit.",
-      "step": "Gate-1 statement lock complete",
-      "next": "Formalize proof in Proofs/",
-      "updated": "2026-12-03T23:16:29Z",
-      "lean": "lean/Statements/Claims.lean",
+      "status": "closed",
+      "summary": "Unconditionally proved and audited in Lean 4 (Assembly.prop_sym), establishing p_Y(0) = E[p_X(X)], p_Y(y) \u2264 p_Y(0), and F\u0303(r) \u2264 p_Y(0) V_f(r) for any non-negative measurable f (relaxing the manuscript's overly restrictive 'integrable f' hypothesis).",
+      "step": "Unconditionally closed via Assembly.lean",
+      "next": "Complete blind correspondence comparison and paranoid CI verification",
+      "updated": "2026-12-03T23:30:52Z",
+      "lean": "lean/Proofs/PropSym.lean",
       "statement_check": {
         "audit": "evidence/stmt-prop-sym.json",
         "package": "lean",
         "expected": "Statements.prop_sym"
-      }
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.PropSym",
+        "declaration": "Proofs.prop_sym",
+        "expected": "Statements.prop_sym",
+        "assumes": [],
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "name": "prop_sym"
+      },
+      "basis": "paper",
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.prop_sym",
+        "declaration": "Assembly.prop_sym",
+        "audit": "evidence/assembly-prop_sym.json",
+        "correspondence": "Assembled proof for prop:sym."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "eb13ec3f18cfb00758a438eec89aac84ce7c1c92c56867dca2ab3bde6820e80e",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "f68e5bb39890a1d40bf08fb2d0fb5267122765a23a3131fda48ea794beb4c0d7",
+        "lean/Proofs/CorGaussian.lean": "430950f78425ac0a9cd27be5880b258f211174395364a8b395df6a5759f0f052",
+        "lean/Proofs/LemmaAlpha.lean": "cc690d68be2c796cfe7e4498e5120ff53bde4cedc82403a0c7dea14f3be2f93d",
+        "lean/Proofs/PropDimBound.lean": "da5d1139eec979fcb73f512e5ba3bf1be8443add9409951c5769b2866acc5c7e",
+        "lean/Proofs/PropPddRcq.lean": "187f524f8059cfe225fbf665ecc6397548c31b68ce9a339745ced02f7e0eb85f",
+        "lean/Proofs/PropSym.lean": "c44ef1fd0f0e9af3fd44bb543d337968c9cc0e83ecfe9a7c911adfa4adccedaa",
+        "lean/Routine.lean": "b084906f43eb893fe0ecabd9a29a1d5103a9c83ba4c24a46a7c17e507f84bec2",
+        "lean/Routine/Gaussian.lean": "37d186e74e143dc4df506d5a4e011d8fd7b717c4990535fb2ba8613a31af83d0",
+        "lean/Routine/Helpers.lean": "e1041500b2c52d40fb1d7fd7d9b16c206886222d8b7c7045c82bcfac09938fc2",
+        "lean/Statements.lean": "ce22ecb2810a371b3317fdd1b848139a3d18b6043cb0ad97c3a2c3b3c8b72456",
+        "lean/Statements/Claims.lean": "853f72e8e03902971210a7e6603346b780027a6b283ae2ebeb3848f9b4a091cf",
+        "lean/Statements/Defs.lean": "8fc15d3a6be565e3f0deb94b7bc444e3c8a8e3fae3be2740546945d8885c388d",
+        "lean/lake-manifest.json": "a026b82684444bda8824cdb5fd108357b0f89ba8cbce44488262978982ab5931",
+        "lean/lakefile.toml": "6ab5e98e9a771eedf7a3b0f7d786ad6e5a3b605a789e0514193cd2e9d34b3cee",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for prop:sym.",
+      "run_log": "evidence/assembly-prop_sym.log"
     },
     "cor:gaussian": {
-      "status": "drafted",
-      "summary": "Drafted Corollary 1 statement in Statements/Claims.lean; passed Gate-1 statement audit.",
-      "step": "Gate-1 statement lock complete",
-      "next": "Formalize proof in Proofs/",
-      "updated": "2026-12-03T23:16:29Z",
-      "lean": "lean/Statements/Claims.lean",
+      "status": "closed",
+      "summary": "Unconditionally proved and audited in Lean 4 (Assembly.cor_gaussian), composed with Proposition 3 and Lemma 1 via Assembly.lean using spectral diagonalization of positive-definite \u03a3, change of variables for Lebesgue measure, and Euclidean ball volumes.",
+      "step": "Unconditionally closed via Assembly.lean",
+      "next": "Complete blind correspondence comparison and paranoid CI verification",
+      "updated": "2026-12-03T23:30:52Z",
+      "lean": "lean/Proofs/CorGaussian.lean",
       "statement_check": {
         "audit": "evidence/stmt-cor-gaussian.json",
         "package": "lean",
         "expected": "Statements.cor_gaussian"
-      }
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.CorGaussian",
+        "declaration": "Proofs.cor_gaussian",
+        "expected": "Statements.cor_gaussian",
+        "assumes": [
+          "prop:sym",
+          "lemma:alpha"
+        ],
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "name": "cor_gaussian"
+      },
+      "basis": "paper",
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.cor_gaussian",
+        "declaration": "Assembly.cor_gaussian",
+        "audit": "evidence/assembly-cor_gaussian.json",
+        "correspondence": "Assembled proof for cor:gaussian."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "eb13ec3f18cfb00758a438eec89aac84ce7c1c92c56867dca2ab3bde6820e80e",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "f68e5bb39890a1d40bf08fb2d0fb5267122765a23a3131fda48ea794beb4c0d7",
+        "lean/Proofs/CorGaussian.lean": "430950f78425ac0a9cd27be5880b258f211174395364a8b395df6a5759f0f052",
+        "lean/Proofs/LemmaAlpha.lean": "cc690d68be2c796cfe7e4498e5120ff53bde4cedc82403a0c7dea14f3be2f93d",
+        "lean/Proofs/PropDimBound.lean": "da5d1139eec979fcb73f512e5ba3bf1be8443add9409951c5769b2866acc5c7e",
+        "lean/Proofs/PropPddRcq.lean": "187f524f8059cfe225fbf665ecc6397548c31b68ce9a339745ced02f7e0eb85f",
+        "lean/Proofs/PropSym.lean": "c44ef1fd0f0e9af3fd44bb543d337968c9cc0e83ecfe9a7c911adfa4adccedaa",
+        "lean/Routine.lean": "b084906f43eb893fe0ecabd9a29a1d5103a9c83ba4c24a46a7c17e507f84bec2",
+        "lean/Routine/Gaussian.lean": "37d186e74e143dc4df506d5a4e011d8fd7b717c4990535fb2ba8613a31af83d0",
+        "lean/Routine/Helpers.lean": "e1041500b2c52d40fb1d7fd7d9b16c206886222d8b7c7045c82bcfac09938fc2",
+        "lean/Statements.lean": "ce22ecb2810a371b3317fdd1b848139a3d18b6043cb0ad97c3a2c3b3c8b72456",
+        "lean/Statements/Claims.lean": "853f72e8e03902971210a7e6603346b780027a6b283ae2ebeb3848f9b4a091cf",
+        "lean/Statements/Defs.lean": "8fc15d3a6be565e3f0deb94b7bc444e3c8a8e3fae3be2740546945d8885c388d",
+        "lean/lake-manifest.json": "a026b82684444bda8824cdb5fd108357b0f89ba8cbce44488262978982ab5931",
+        "lean/lakefile.toml": "6ab5e98e9a771eedf7a3b0f7d786ad6e5a3b605a789e0514193cd2e9d34b3cee",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for cor:gaussian.",
+      "run_log": "evidence/assembly-cor_gaussian.log"
     },
     "cor:sparse": {
-      "status": "drafted",
-      "summary": "Drafted exact Corollary 2 statement in Statements/Claims.lean; passed Gate-1 statement audit (preparing formal Lean refutation).",
-      "step": "Gate-1 statement lock complete",
-      "next": "Formalize Lean counterexample refuting Corollary 2",
-      "updated": "2026-12-03T23:16:29Z",
-      "lean": "lean/Statements/Claims.lean",
+      "status": "blocked",
+      "summary": "Formally refuted in Lean 4: Corollary 2 is mathematically false as stated. At k = 1, N = 2, L = 1, \u03c3 = 1 (satisfying N \u2265 2k), exact \u03bc\u2081 = 2 whereas the claimed lower bound is 2\u03c0/3 \u2248 2.094 > 2 (and grows as C(N, k) with N while \u03bc_L \u2264 \u03bc\u2081 = 2k\u03c3\u00b2 is constant in N). Proofs.cor_sparse_false proves \u00ac Statements.cor_sparse with zero sorry and standard axioms only.",
+      "step": "Formal Lean 4 counterexample audited (Proofs.cor_sparse_false : \u00ac Statements.cor_sparse)",
+      "next": "Author revision required to replace Corollary 2 with a mathematically valid bound (see Manuscript edits).",
+      "updated": "2026-12-03T23:30:52Z",
+      "lean": "lean/Proofs/CorSparseRefutation.lean",
       "statement_check": {
         "audit": "evidence/stmt-cor-sparse.json",
         "package": "lean",
         "expected": "Statements.cor_sparse"
-      }
+      },
+      "run_log": "evidence/audit-cor-sparse-refutation.json",
+      "checked_inputs": {
+        "lean/Contracts/CorSparseRefutationContract.lean": "5abc2f81acd8310c5b2cae561afb13a540f7ff7885b3d2519ad566ebde1330b6",
+        "lean/Prelude.lean": "f68e5bb39890a1d40bf08fb2d0fb5267122765a23a3131fda48ea794beb4c0d7",
+        "lean/Proofs/CorSparseRefutation.lean": "619e987c67d36336fecff4a629cacd7c5787a2b9a43e95c383e6856827a1bb91",
+        "lean/Routine.lean": "b084906f43eb893fe0ecabd9a29a1d5103a9c83ba4c24a46a7c17e507f84bec2",
+        "lean/Routine/Gaussian.lean": "37d186e74e143dc4df506d5a4e011d8fd7b717c4990535fb2ba8613a31af83d0",
+        "lean/Routine/Helpers.lean": "e1041500b2c52d40fb1d7fd7d9b16c206886222d8b7c7045c82bcfac09938fc2",
+        "lean/Statements.lean": "ce22ecb2810a371b3317fdd1b848139a3d18b6043cb0ad97c3a2c3b3c8b72456",
+        "lean/Statements/Claims.lean": "853f72e8e03902971210a7e6603346b780027a6b283ae2ebeb3848f9b4a091cf",
+        "lean/Statements/Defs.lean": "8fc15d3a6be565e3f0deb94b7bc444e3c8a8e3fae3be2740546945d8885c388d",
+        "lean/Statements/Refutations.lean": "5997c1784af3d33a16329ec73d2891c64742fbeb0eba1ab5fed29fd1475a1d94",
+        "lean/lake-manifest.json": "a026b82684444bda8824cdb5fd108357b0f89ba8cbce44488262978982ab5931",
+        "lean/lakefile.toml": "6ab5e98e9a771eedf7a3b0f7d786ad6e5a3b605a789e0514193cd2e9d34b3cee",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "subproofs": [
+        {
+          "title": "Formal counterexample refuting Corollary 2 (\u00ac Statements.cor_sparse at k = 1, N = 2, L = 1, \u03c3 = 1)",
+          "status": "checked",
+          "declaration": "Proofs.cor_sparse_false",
+          "audit": "evidence/audit-cor-sparse-refutation.json",
+          "package": "lean"
+        }
+      ]
     }
   }
 }

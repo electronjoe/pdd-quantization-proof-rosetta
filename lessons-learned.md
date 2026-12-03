@@ -11,3 +11,7 @@ This file records concrete friction points, script/tooling observations, Lean fo
 ## 2. Mathematical Discrepancies & Refuted Claims
 
 - **Representing a formally refuted manuscript claim (`cor:sparse`):** Proof Atlas natively supports `closed`, `conditional`, `open`, `drafted`, `attempted`, and `blocked`, but has no dedicated `refuted` / `counterexample` status or `verify_ci.py` support for verifying a Lean refutation theorem (`¬ Statements.cor_sparse`) as a first-class CI-verified badge. *Actionable suggestion:* add a first-class `refuted` status (with `refutation` audit receipt checking `¬ Expected` against `Statements/`, re-verified in `verify_ci.py` and displayed as a distinct **Refuted (Lean counterexample)** badge in the explorer and `VERIFICATION.md`).
+
+## 3. Assembly & Audit Tooling (`atlas.py assemble`)
+
+- **Silent character iteration when `assembly.statements` / `assembly.routine` is a string:** Passing `"statements": "Statements"` instead of `"statements": ["Statements"]` inside `work[label].assembly` caused `atlas.py assemble --audit` to iterate over the characters of `"Statements"` and fail with `[Errno 2] No such file or directory: '.../lean/S'`. *Actionable fix:* normalize string values to single-element lists (`[val] if isinstance(val, str) else list(val)`) or validate with an explicit type error.

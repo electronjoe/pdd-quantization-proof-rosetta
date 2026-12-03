@@ -1,0 +1,211 @@
+{
+  "declaration": "Assembly.prop_pdd_rcq",
+  "contract": "AssemblyContract.lean",
+  "expected": "Statements.prop_pdd_rcq",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "theorem_info": true,
+  "targets": [
+    "Assembly"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Assembly.lean": "eb13ec3f18cfb00758a438eec89aac84ce7c1c92c56867dca2ab3bde6820e80e",
+    "AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+    "Prelude.lean": "f68e5bb39890a1d40bf08fb2d0fb5267122765a23a3131fda48ea794beb4c0d7",
+    "Proofs/CorGaussian.lean": "430950f78425ac0a9cd27be5880b258f211174395364a8b395df6a5759f0f052",
+    "Proofs/LemmaAlpha.lean": "cc690d68be2c796cfe7e4498e5120ff53bde4cedc82403a0c7dea14f3be2f93d",
+    "Proofs/PropDimBound.lean": "da5d1139eec979fcb73f512e5ba3bf1be8443add9409951c5769b2866acc5c7e",
+    "Proofs/PropPddRcq.lean": "187f524f8059cfe225fbf665ecc6397548c31b68ce9a339745ced02f7e0eb85f",
+    "Proofs/PropSym.lean": "c44ef1fd0f0e9af3fd44bb543d337968c9cc0e83ecfe9a7c911adfa4adccedaa",
+    "Routine.lean": "b084906f43eb893fe0ecabd9a29a1d5103a9c83ba4c24a46a7c17e507f84bec2",
+    "Routine/Gaussian.lean": "37d186e74e143dc4df506d5a4e011d8fd7b717c4990535fb2ba8613a31af83d0",
+    "Routine/Helpers.lean": "e1041500b2c52d40fb1d7fd7d9b16c206886222d8b7c7045c82bcfac09938fc2",
+    "Statements.lean": "ce22ecb2810a371b3317fdd1b848139a3d18b6043cb0ad97c3a2c3b3c8b72456",
+    "Statements/Claims.lean": "853f72e8e03902971210a7e6603346b780027a6b283ae2ebeb3848f9b4a091cf",
+    "Statements/Defs.lean": "8fc15d3a6be565e3f0deb94b7bc444e3c8a8e3fae3be2740546945d8885c388d",
+    "lake-manifest.json": "a026b82684444bda8824cdb5fd108357b0f89ba8cbce44488262978982ab5931",
+    "lakefile.toml": "6ab5e98e9a771eedf7a3b0f7d786ad6e5a3b605a789e0514193cd2e9d34b3cee",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "checked_lean_loc": 501,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'Assembly.prop_pdd_rcq' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-DECL-KIND theorem",
+  "routine": [
+    "Routine",
+    "Routine.Gaussian",
+    "Routine.Helpers"
+  ],
+  "used_local_theorems": [
+    "Proofs.prop_pdd_rcq",
+    "Routine.pow_integral_le_integral_pow",
+    "Routine.pow_tangent_le",
+    "_private.Proofs.PropPddRcq.0.Proofs.measurable_finset_inf'"
+  ],
+  "used_local_statements": [],
+  "reachable_local_defs": 4,
+  "reachable_local_theorems": 4,
+  "statement": {
+    "expected": "Statements.prop_pdd_rcq",
+    "sha256": "b63ee62b311e9dda9acc202071e2c0537ee6d2686765bfd74c3cf82a2c9de4d7",
+    "constants": [
+      {
+        "name": "Statements.codebookMin",
+        "file": "Statements/Defs.lean",
+        "lines": [
+          20,
+          24
+        ],
+        "sha256": "9df4b0b8ab726787046a4cde0930817dbb5b94b85a94581a4e2ce59353e05b1c",
+        "noncomputable": true,
+        "pp_no_notation": "{N L : Nat} \u2192 LT.lt 0 L \u2192 ((Fin N \u2192 Real) \u2192 (Fin N \u2192 Real) \u2192 Real) \u2192 (Fin N \u2192 Real) \u2192 (Fin L \u2192 Fin N \u2192 Real) \u2192 Real := fun {N L} hL \u03c1 x c => Finset.univ.inf' \u22ef fun n => \u03c1 x (c n)"
+      },
+      {
+        "name": "Statements.codebookMin._proof_1",
+        "file": "Statements/Defs.lean",
+        "lines": null,
+        "sha256": "c43c4912b0ad2db52c0e2065a7753d5ee147c68ef7a70f1b69edf8b70713664f",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {L : Nat}, LT.lt 0 L \u2192 Finset.univ.Nonempty"
+      },
+      {
+        "name": "Statements.expectedRcqDistortion",
+        "file": "Statements/Defs.lean",
+        "lines": [
+          26,
+          32
+        ],
+        "sha256": "114e6055d9af46e51037e50bd5df5396cbd42f03f015f1373c5fc59bcf56b65f",
+        "noncomputable": true,
+        "pp_no_notation": "{N L : Nat} \u2192 LT.lt 0 L \u2192 MeasureTheory.Measure (Fin N \u2192 Real) \u2192 ((Fin N \u2192 Real) \u2192 (Fin N \u2192 Real) \u2192 Real) \u2192 ENNReal := fun {N L} hL \u03bc \u03c1 =>\n  MeasureTheory.lintegral (MeasureTheory.Measure.pi fun x => \u03bc) fun c =>\n    MeasureTheory.lintegral \u03bc fun x => ENNReal.ofReal (Statements.codebookMin hL \u03c1 x c)"
+      },
+      {
+        "name": "Statements.pdd",
+        "file": "Statements/Defs.lean",
+        "lines": [
+          15,
+          18
+        ],
+        "sha256": "3d7effb35f9ca56c7063c1f3a7b7f45ec391e1320438b45999d3a6c10f3fc574",
+        "noncomputable": true,
+        "pp_no_notation": "{N : Nat} \u2192 MeasureTheory.Measure (Fin N \u2192 Real) \u2192 ((Fin N \u2192 Real) \u2192 (Fin N \u2192 Real) \u2192 Real) \u2192 Real \u2192 Real := fun {N} \u03bc \u03c1 r => ((\u03bc.prod \u03bc) (Set.ofPred fun p => LE.le (\u03c1 p.1 p.2) r)).toReal"
+      },
+      {
+        "name": "Statements.prop_pdd_rcq",
+        "file": "Statements/Claims.lean",
+        "lines": [
+          22,
+          32
+        ],
+        "sha256": "823628fadbb0b7e67421641bdc68ba585b35228199f2707ea345d7a2a4c407a0",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (N L : Nat) (hL : LT.lt 0 L) (\u03bc : MeasureTheory.Measure (Fin N \u2192 Real)) [MeasureTheory.IsProbabilityMeasure \u03bc]\n  (\u03c1 : (Fin N \u2192 Real) \u2192 (Fin N \u2192 Real) \u2192 Real),\n  Measurable (Function.uncurry \u03c1) \u2192\n    (\u2200 (x y : Fin N \u2192 Real), LE.le 0 (\u03c1 x y)) \u2192\n      LE.le\n        (MeasureTheory.lintegral (MeasureTheory.volume.restrict (Set.Ioi 0)) fun r =>\n          ENNReal.ofReal (HPow.hPow (HSub.hSub 1 (Statements.pdd \u03bc \u03c1 r)) L))\n        (Statements.expectedRcqDistortion hL \u03bc \u03c1)"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "Statements.expectedRcqDistortion",
+      "file": "Statements/Defs.lean",
+      "lines": [
+        26,
+        32
+      ],
+      "construct": "ENNReal.ofReal"
+    },
+    {
+      "constant": "Statements.pdd",
+      "file": "Statements/Defs.lean",
+      "lines": [
+        15,
+        18
+      ],
+      "construct": "ENNReal.toReal"
+    },
+    {
+      "constant": "Statements.prop_pdd_rcq",
+      "file": "Statements/Claims.lean",
+      "lines": [
+        22,
+        32
+      ],
+      "construct": "ENNReal.ofReal"
+    }
+  ]
+}

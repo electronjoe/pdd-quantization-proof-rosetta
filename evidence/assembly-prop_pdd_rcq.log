@@ -1,0 +1,2 @@
+'Assembly.prop_pdd_rcq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROOF-ATLAS-DECL-KIND theorem
