@@ -1,0 +1,375 @@
+{
+  "prop:dim_bound": {
+    "bindings": {
+      "paper": "3952c9403306aaf04522a72f00f82d42ed8db6121098f52541ea6b13f2623cdb",
+      "statement": "9fc842e5b951f8e366e83027bd1f87221c4c7e4115823cccc990c6594dc098c0",
+      "expected": "Statements.prop_dim_bound",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "a026b82684444bda8824cdb5fd108357b0f89ba8cbce44488262978982ab5931"
+    },
+    "paper_refs": "main_2026_v5_sign_corrected.tex:280-285 (Section 3.1, Proposition 1); proof at lines 286-302; RID definition in Section 1 at lines 193-195; Def. 2 (PDD and PD) at lines 253-268; Wu-Verdu (2010) Prop. 4 display at lines 274-278",
+    "lean_refs": "Statements.prop_dim_bound (Statements/Claims.lean:7-20); Statements.lpNorm (Statements/Defs.lean:7-9); Statements.pdd (Statements/Defs.lean:15-18)",
+    "paper_reading": "Obligation inventory for Proposition 1: (C1) Ambient Euclidean space R^N (written n in lines 193, 275; N in Def. 2) and probability distribution D on R^N with X ~ D. (C2) Norm parameter 1 <= p <= infinity and real exponent nu > 0. (C3) Distortion rho(x, y) = ||x - y||_p^nu. (C4) Inherited Def. 2: PDD F_tilde_{D,rho}(r) = P_{X1,X2 ~ D}[rho(X1, X2) <= r] for independent X1, X2 ~ D, and PD d_P(D, rho) = lim_{r -> 0+} log(F_tilde_{D,rho}(r)) / log r. (C5) Inherited RID d_I(X) defined in Sec. 1 as lim_{m -> inf} H(<X>_m) / log m and equated via Wu-Verdu (2010) Prop. 4 (lines 274-278) to lim_{r -> 0+} E_{X1}[log P_{X2}[||X1 - X2||_p <= r]] / log r. (C6) Hypothesis that both limits d_P(D, rho) and d_I(X) exist. (C7) Conclusion: nu * d_P(D, rho) <= d_I(X). Ambiguities: the proof bounds the Wu-Verdu ball-probability limit directly without restating Wu-Verdu regularity conditions (e.g. H(floor(X)) < inf), and implicitly assumes finiteness/integrability of log P_{X2}[||X1 - X2||_p <= r] near r = 0+.",
+    "lean_reading": "Universally quantifies over N : Nat, p : ENNReal with [Fact (1 <= p)], nu : Real with 0 < nu, Borel probability measure mu on Fin N -> Real, and real limits dP, dI : Real. Assumes: (1) eventual integrability of x |-> Real.log ((mu {y | lpNorm p (x - y) <= r}).toReal) w.r.t. mu as r -> 0+; (2) Tendsto (fun r => Real.log (pdd mu (fun x y => (lpNorm p (x - y)) ^ nu) r) / Real.log r) (nhdsWithin 0 (Ioi 0)) (nhds dP); (3) Tendsto (fun r => (integral mu (fun x => Real.log ((mu {y | lpNorm p (x - y) <= r}).toReal))) / Real.log r) (nhdsWithin 0 (Ioi 0)) (nhds dI). Concludes nu * dP <= dI. Uses standard classical axioms; noncomputable defs: Statements.lpNorm, Statements.pdd.",
+    "result": "match",
+    "needs_author_confirmation": true,
+    "analysis": {
+      "summary": "The unconditionally audited Lean theorem Assembly.prop_dim_bound matches Proposition 1's bound nu * d_P(D, rho) <= d_I(X) for all 1 <= p <= infinity and nu > 0, using the manuscript's Wu-Verdu ball-probability representation of d_I(X) and an explicit eventual-integrability guard for the Bochner integral near r = 0+.",
+      "scope": "Establishes nu * d_P <= d_I for every Borel probability measure on R^N (including N = 0) whenever both right-hand limits exist as finite reals and log P_{X2}[||x - X2||_p <= r] is mu-integrable for sufficiently small r > 0. The equivalence of the Wu-Verdu ball-probability limit with the quantization-entropy definition lim H(<X>_m)/log m is taken from Wu & Verdu (2010) Prop. 4 as in the manuscript, not re-proved in Lean.",
+      "cases": [
+        {
+          "case": "C1-C4, C6-C7: Ambient space, l_p^nu distortion, PDD/PD limit, and inequality nu * d_P <= d_I",
+          "paper": "For X ~ D on R^N, 1 <= p <= inf, nu > 0, rho(x,y) = ||x-y||_p^nu, if both limits exist then nu * d_P(D, rho) <= d_I(X).",
+          "lean": "For all N : Nat, 1 <= p <= top, 0 < nu, probability measure mu on Fin N -> Real, finite right-hand limits dP, dI : Real, concludes nu * dP <= dI.",
+          "why": "Exact clause-by-clause correspondence on domain, distortion, right-hand limit r -> 0+ (matching r < 1 in the proof), and conclusion.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C5: Wu-Verdu (2010) ball-probability representation of d_I(X)",
+          "paper": "Defines d_I(X) = lim_{m->inf} H(<X>_m)/log m in Sec. 1 and invokes Wu-Verdu (2010) Prop. 4 (lines 274-278) to write d_I(X) = lim_{r->0+} E_{X1}[log P_{X2}[||X1-X2||_p <= r]] / log r.",
+          "lean": "Takes the Wu-Verdu ball-probability limit directly as the defining limit for dI.",
+          "why": "Matches the exact quantity bounded in the manuscript's proof (lines 290-302), leaving the external citation Wu-Verdu (2010) Prop. 4 unformalized.",
+          "kind": "chosen reading",
+          "needs_author_confirmation": true
+        },
+        {
+          "case": "C5/C6: Eventual integrability of x |-> log P_{X2}[||x - X2||_p <= r]",
+          "paper": "Implicitly assumes E_{X1}[log P_{X2}[||X1 - X2||_p <= r]] is finite/well-defined for small r > 0.",
+          "lean": "Explicitly assumes forall^f r in nhdsWithin 0 (Ioi 0), Integrable (fun x => Real.log ((mu {y | lpNorm p (x - y) <= r}).toReal)) mu.",
+          "why": "Prevents Lean's Bochner integral from defaulting to 0 on a non-integrable function (where expectation would mathematically be -infinity).",
+          "kind": "added hypothesis",
+          "needs_author_confirmation": true
+        }
+      ],
+      "default_assessments": {
+        "e1448f05abf6a27bc6fd878c1d6e7161c0f6b2508340e49460a97945c7d13379": {
+          "status": "justified",
+          "explanation": "[IsProbabilityMeasure mu] implies (mu.prod mu) S <= 1 < top for all S, so ENNReal.toReal in Statements.pdd never evaluates at top."
+        },
+        "ae14394c415b131600200cdedec4d2c3f618b50e6d9e2ae0f8270a447c5b35ef": {
+          "status": "justified",
+          "explanation": "[IsProbabilityMeasure mu] implies mu {y | lpNorm p (x - y) <= r} <= 1 < top, so ENNReal.toReal never evaluates at top."
+        },
+        "124df35d5eefe7ab26e854c30dab3e4a74f699d919929c53421fd76065351797": {
+          "status": "justified",
+          "explanation": "Division by Real.log r occurs only inside Filter.Tendsto ... (nhdsWithin 0 (Ioi 0)); eventually 0 < r < 1 so Real.log r < 0 and never zero."
+        },
+        "87366748d62555cabd5b9a12dde3e64419ae4dcc7041ec4f8bf5bd02ddda09cf": {
+          "status": "justified",
+          "explanation": "The Bochner integral is guarded by the explicit hypothesis that x |-> Real.log ((mu {y | lpNorm p (x - y) <= r}).toReal) is mu-integrable eventually on nhdsWithin 0 (Ioi 0)."
+        },
+        "06ac25af045bc0b9fb7d9b918bb7d63f3e3fe59d4f0e7f738c29aa4efde24901": {
+          "status": "justified",
+          "explanation": "Real.log is applied to r > 0, to pdd > 0 (by second-countability of R^N for probability measure mu), and to mu(B_p(x, r)).toReal which is strictly positive mu-a.e. (proved in Routine.ae_measure_lpBall_pos)."
+        }
+      },
+      "advice": "Confirm that bounding the Wu-Verdu ball-probability representation of d_I(X) under eventual integrability of log P_{X2}[||x - X2||_p <= r] matches the intended scope of Proposition 1.",
+      "suggested_feedback": "I confirm that Proposition 1 is intended to bound the Wu-Verdu ball-probability representation of d_I(X) under finite expectation of log P_{X2}[||X1 - X2||_p <= r] near r = 0+."
+    }
+  },
+  "prop:pdd_rcq": {
+    "bindings": {
+      "paper": "176d5e2ae77869a24c1853cd52580f85a9b8ebca2fea912b94cb7f8e6327419d",
+      "statement": "b63ee62b311e9dda9acc202071e2c0537ee6d2686765bfd74c3cf82a2c9de4d7",
+      "expected": "Statements.prop_pdd_rcq",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "a026b82684444bda8824cdb5fd108357b0f89ba8cbce44488262978982ab5931"
+    },
+    "paper_refs": "main_2026_v5_sign_corrected.tex:363-368 (Section 3.2, Proposition 2); proof at lines 375-400; RCQ setup in Section 2 at lines 230-233; Def. 2 (PDD) at lines 253-268",
+    "lean_refs": "Statements.prop_pdd_rcq (Statements/Claims.lean:22-32); Statements.pdd (Statements/Defs.lean:15-18); Statements.codebookMin (Statements/Defs.lean:20-24); Statements.expectedRcqDistortion (Statements/Defs.lean:26-32)",
+    "paper_reading": "Obligation inventory for Proposition 2: (C1) Ambient space R^N and probability distribution D with X ~ D. (C2) Codebook size L >= 1 (implicit from {C_1, ..., C_L} and min_n). (C3) Random codebook C = (C_1, ..., C_L) ~ D^L of L independent codewords drawn from D, independent of X. (C4) Inherited Def. 2: non-negative (implicitly measurable) distortion rho: R^N x R^N -> R_{>= 0}. (C5) Expected RCQ distortion mu_L = E_{C ~ D^L}[E_{X ~ D}[min_{1 <= n <= L} rho(X, C_n)]]. (C6) Inherited PDD F_tilde_{D,rho}(r) = P_{X1,X2 ~ D}[rho(X1, X2) <= r]. (C7) Conclusion: mu_L >= integral_0^infinity (1 - F_tilde_{D,rho}(r))^L dr.",
+    "lean_reading": "Universally quantifies over N, L : Nat with hL : 0 < L, Borel probability measure mu on Fin N -> Real, and rho : (Fin N -> Real) -> (Fin N -> Real) -> Real with Measurable (Function.uncurry rho) and forall x y, 0 <= rho x y. Concludes the ENNReal lintegral inequality: lintegral (volume.restrict (Ioi 0)) (fun r => ENNReal.ofReal ((1 - pdd mu rho r) ^ L)) <= expectedRcqDistortion hL mu rho, where expectedRcqDistortion integrates ENNReal.ofReal (codebookMin hL rho x c) over x ~ mu and c ~ Measure.pi (fun _ : Fin L => mu). Standard classical axioms; noncomputable defs: codebookMin, expectedRcqDistortion, pdd.",
+    "result": "match",
+    "analysis": {
+      "summary": "The unconditionally audited Lean theorem Assembly.prop_pdd_rcq matches Proposition 2 verbatim across all clauses C1-C7, using ENNReal-valued Lebesgue integrals (lintegral) so the bound holds unconditionally even when mu_L = +infinity.",
+      "scope": "Covers every Borel probability measure mu on R^N, every codebook size L >= 1, and every jointly Borel-measurable non-negative distortion rho, with no extra integrability or continuity assumptions.",
+      "cases": [
+        {
+          "case": "C1-C6: Distribution, codebook size L >= 1, i.i.d. codewords, measurable non-negative rho, and PDD",
+          "paper": "X ~ D on R^N, L independent codewords C_1, ..., C_L ~ D, non-negative distortion rho, PDD F_tilde_{D,rho}(r) = P[rho(X1, X2) <= r].",
+          "lean": "N, L : Nat with 0 < L, [IsProbabilityMeasure mu], Measurable (Function.uncurry rho), forall x y, 0 <= rho x y, Measure.pi (fun _ : Fin L => mu), Statements.pdd.",
+          "why": "Every object and implicit regularity condition (L >= 1 for nonempty min_n, joint Borel measurability for product probabilities and Tonelli) matches the paper's setup.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C5, C7: Extended-real ([0, infinity]) Lebesgue integral formulation of mu_L >= int_0^inf (1 - F_tilde(r))^L dr",
+          "paper": "Writes mu_L >= int_0^inf (1 - F_tilde_{D,rho}(r))^L dr without stating a finiteness assumption on mu_L.",
+          "lean": "Formulates both sides as ENNReal lintegrals (expectedRcqDistortion and lintegral over Set.Ioi 0).",
+          "why": "Equivalent to real-valued integrals whenever finite, and strictly cleaner because non-negative expectations/integrals never require an unstated finiteness hypothesis or risk Bochner default-to-0 behavior.",
+          "kind": "other form"
+        }
+      ],
+      "default_assessments": {
+        "075628c5a19b43301338af806ed534e5f949ba2227a77c9fe8e295d58195f78a": {
+          "status": "justified",
+          "explanation": "Hypothesis forall x y, 0 <= rho x y ensures codebookMin hL rho x c >= 0 everywhere, so ENNReal.ofReal never clamps a negative value."
+        },
+        "e1448f05abf6a27bc6fd878c1d6e7161c0f6b2508340e49460a97945c7d13379": {
+          "status": "justified",
+          "explanation": "[IsProbabilityMeasure mu] implies (mu.prod mu) S <= 1 < top, so ENNReal.toReal in Statements.pdd never evaluates at top."
+        },
+        "7b38a3b4946922e0c55075c514c5d9093a91b3e700acdbfbffadb4cfae4f8289": {
+          "status": "justified",
+          "explanation": "[IsProbabilityMeasure mu] implies 0 <= pdd mu rho r <= 1, so (1 - pdd mu rho r)^L >= 0 everywhere and ENNReal.ofReal never clamps a negative value."
+        }
+      },
+      "advice": "Ready for optional author approval; no mathematical discrepancy found.",
+      "suggested_feedback": "Proposition 2 matches the intended mathematics; the ENNReal lintegral formulation cleanly handles both finite and infinite expected distortion."
+    }
+  },
+  "lemma:alpha": {
+    "bindings": {
+      "paper": "f03df8fe5c979048866e1e971afe65b1f129bc64e1cc3d2b6ded28dde97c8a46",
+      "statement": "4cbbdbc8916414cf9fd6e9dc5c39afa3eb44c95092fc615603c39ee0a49067f3",
+      "expected": "Statements.lemma_alpha",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "a026b82684444bda8824cdb5fd108357b0f89ba8cbce44488262978982ab5931"
+    },
+    "paper_refs": "main_2026_v5_sign_corrected.tex:446-452 (Section 3.3, Lemma 1); proof at lines 455-461; Def. 2 (PDD) at lines 253-268; Prop. 2 at lines 363-368",
+    "lean_refs": "Statements.lemma_alpha (Statements/Claims.lean:34-46); Statements.betaFun (Statements/Defs.lean:34-36); Statements.expectedRcqDistortion (Statements/Defs.lean:26-32); Statements.pdd (Statements/Defs.lean:15-18)",
+    "paper_reading": "Obligation inventory for Lemma 1: (C1) Ambient dimension N and X ~ D on R^N. (C2) Inherited non-negative measurable distortion rho, codebook size L >= 1, expected RCQ distortion mu_L, and PDD F_tilde_{D,rho}. (C3) Real parameters alpha > 0 and beta > 0. (C4) Upper bound F_tilde_{D,rho}(r) <= beta * r^alpha (implicitly for all r >= 0, or equivalently all r in (0, beta^(-1/alpha)] since F_tilde <= 1). (C5) Euler Beta function B(L + 1, alpha^(-1)) (note: the TeX comment explaining B is hidden by \\km{} macro, but the Beta integral appears in eq. (7) line 459). (C6) Conclusion: mu_L >= alpha^(-1) * beta^(-1/alpha) * B(L + 1, alpha^(-1)).",
+    "lean_reading": "Universally quantifies over N, L : Nat with hL : 0 < L, probability measure mu on Fin N -> Real, measurable non-negative rho, and alpha, beta : Real with 0 < alpha, 0 < beta, assuming forall r >= 0, pdd mu rho r <= beta * r ^ alpha. Concludes ENNReal.ofReal (alpha^(-1) * beta^(-(1/alpha)) * betaFun (L + 1) alpha^(-1)) <= expectedRcqDistortion hL mu rho, where betaFun x y := Real.Gamma x * Real.Gamma y / Real.Gamma (x + y). Standard classical axioms.",
+    "result": "match",
+    "needs_author_confirmation": true,
+    "analysis": {
+      "summary": "The unconditionally audited Lean theorem Assembly.lemma_alpha matches Lemma 1 across all clauses C1-C6, deriving the Beta-function lower bound directly from Proposition 2 via change of variables and Mathlib's Euler Beta integral identity.",
+      "scope": "Holds for all N, L >= 1, probability measures mu, measurable non-negative rho, and alpha, beta > 0 satisfying F_tilde(r) <= beta r^alpha for all r >= 0 (mathematically equivalent to holding on (0, beta^(-1/alpha)] since F_tilde <= 1).",
+      "cases": [
+        {
+          "case": "C1-C3, C6: Setup, parameters alpha > 0, beta > 0, and conclusion mu_L >= alpha^(-1) beta^(-1/alpha) B(L+1, alpha^(-1))",
+          "paper": "For X ~ D, alpha > 0, beta > 0, concludes mu_L >= alpha^(-1) beta^(-1/alpha) B(L + 1, alpha^(-1)).",
+          "lean": "For N, L >= 1, probability measure mu, measurable non-negative rho, 0 < alpha, 0 < beta, concludes ENNReal.ofReal (alpha^(-1) * beta^(-(1/alpha)) * betaFun (L + 1) alpha^(-1)) <= expectedRcqDistortion hL mu rho.",
+          "why": "Exact correspondence on all parameters, hypotheses, and lower-bound constant.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C4: Quantification of r in F_tilde_{D,rho}(r) <= beta * r^alpha",
+          "paper": "States F_tilde_{D,rho}(r) <= beta * r^alpha without explicitly quantifying the range of r (the proof uses it on [0, beta^(-1/alpha)]).",
+          "lean": "Quantifies globally as forall r : Real, 0 <= r -> pdd mu rho r <= beta * r ^ alpha.",
+          "why": "Mathematically equivalent to holding on (0, beta^(-1/alpha)] because pdd <= 1 <= beta * r^alpha for all r >= beta^(-1/alpha) and pdd(0) <= lim_{r->0+} beta * r^alpha = 0.",
+          "kind": "chosen reading",
+          "needs_author_confirmation": true
+        },
+        {
+          "case": "C5: Euler Beta function definition B(x, y) = Gamma(x) Gamma(y) / Gamma(x + y)",
+          "paper": "Writes B(L + 1, alpha^(-1)) and evaluates int_0^1 (1 - tau)^L tau^(1/alpha - 1) dtau in the proof.",
+          "lean": "Defines betaFun x y := Real.Gamma x * Real.Gamma y / Real.Gamma (x + y) and proves equality with the Beta integral in Routine.beta_integral_real.",
+          "why": "Standard equivalent definition of the Euler Beta function for positive arguments.",
+          "kind": "other form"
+        }
+      ],
+      "default_assessments": {
+        "1e19d2273c5d7b0706ab856ff6ff6dba3287e02e40a3e7b5f781e4e5114e8a91": {
+          "status": "justified",
+          "explanation": "L + 1 > 0 and alpha^(-1) > 0 imply L + 1 + alpha^(-1) > 0, so Real.Gamma (L + 1 + alpha^(-1)) > 0 (never 0)."
+        },
+        "075628c5a19b43301338af806ed534e5f949ba2227a77c9fe8e295d58195f78a": {
+          "status": "justified",
+          "explanation": "Non-negativity of rho ensures codebookMin >= 0 everywhere."
+        },
+        "4a0634e34bd8ad637b04fd6f287be6a2ae5e450fd3e42445a6d54eeab29d133b": {
+          "status": "justified",
+          "explanation": "Under 0 < alpha, 0 < beta, 0 < L, every factor in the RHS of ENNReal.ofReal is strictly positive."
+        },
+        "e43bf8616775ff0921f4b4e1460d884fc062ff8793d92576ce53aa53f7d6fa1f": {
+          "status": "justified",
+          "explanation": "Division 1 / alpha is guarded by hypothesis 0 < alpha."
+        },
+        "b40c605892608d0b976753db9808068da9b21f00a5e03763a0779b290f31b73f": {
+          "status": "justified",
+          "explanation": "Inverse alpha^(-1) is guarded by hypothesis 0 < alpha."
+        },
+        "e1448f05abf6a27bc6fd878c1d6e7161c0f6b2508340e49460a97945c7d13379": {
+          "status": "justified",
+          "explanation": "[IsProbabilityMeasure mu] guarantees (mu.prod mu) S <= 1 < top, so ENNReal.toReal never hits top."
+        }
+      },
+      "advice": "Confirm that quantifying F_tilde_{D,rho}(r) <= beta r^alpha over all r >= 0 matches the intended global bound (which is equivalent to holding on (0, beta^(-1/alpha)]).",
+      "suggested_feedback": "I confirm Lemma 1 assumes F_tilde_{D,rho}(r) <= beta r^alpha for all r >= 0 (equivalently on (0, beta^(-1/alpha)])."
+    }
+  },
+  "prop:sym": {
+    "bindings": {
+      "paper": "e79cb6a4ef940ec0e3e237a900f02d5f86d74149baf36142984ac0e53ef40d1e",
+      "statement": "a819b9c644bf7953ec9f940be32dd8bd9b7d35088b27e33a80d9c63fcbc14666",
+      "expected": "Statements.prop_sym",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "a026b82684444bda8824cdb5fd108357b0f89ba8cbce44488262978982ab5931"
+    },
+    "paper_refs": "main_2026_v5_sign_corrected.tex:465-471 (Section 3.3, Proposition 3); intro prose at line 463; proof at lines 472-475; subsequent MSE application at lines 477-485",
+    "lean_refs": "Statements.prop_sym (Statements/Claims.lean:48-65); Statements.diffDensity (Statements/Defs.lean:38-40); Statements.pdd (Statements/Defs.lean:15-18)",
+    "paper_reading": "Obligation inventory for Proposition 3: (C1) Ambient space R^N and absolutely continuous distribution D with Lebesgue density p_X >= 0. (C2) Symmetry p_X(x) = p_X(-x). (C3) Difference distortion rho(x, y) = f(x - y) where the manuscript writes 'non-negative integrable f' — however, global Lebesgue integrability of f on R^N forces V_f(r) = +infinity for every r > 0 by Markov's inequality, making the bound vacuous, and lines 479-484 immediately apply Prop. 3 to non-integrable f(z) = ||z||_2^2. Only measurability of f is used. (C4) Finite E_D[p_X(X)] = int p_X(x)^2 dx < infinity. (C5) Y = X_1 - X_2 for i.i.d. X_1, X_2 ~ D, with canonical convolution density p_Y(y) = int p_X(x) p_X(x - y) dx. (C6) Sublevel volume V_f(r) = Vol_N({x in R^N : f(x) <= r}). (C7) Conclusion 1: p_Y(0) = E_D[p_X(X)]. (C8) Conclusion 2: F_tilde_{D,rho}(r) <= p_Y(0) V_f(r).",
+    "lean_reading": "Universally quantifies over N : Nat and pX, f : (Fin N -> Real) -> Real assuming Measurable pX, forall x, 0 <= pX x, lintegral volume (fun x => ENNReal.ofReal (pX x)) = 1, forall x, pX (-x) = pX x, Integrable (fun x => pX x ^ 2) volume, Measurable f, and forall x, 0 <= f x. Setting mu := volume.withDensity (fun x => ENNReal.ofReal (pX x)) and diffDensity pX y := integral volume (fun x => pX x * pX (x - y)), concludes: (1) diffDensity pX 0 = integral mu pX; (2) forall y, diffDensity pX y <= diffDensity pX 0; and (3) forall r, ENNReal.ofReal (pdd mu (fun x y => f (x - y)) r) <= ENNReal.ofReal (diffDensity pX 0) * volume {y | f y <= r}. Standard classical axioms; noncomputable defs: diffDensity, pdd.",
+    "result": "match",
+    "stronger_result": "Relaxes the manuscript's erroneous hypothesis 'non-negative integrable f' (which is violated by MSE f(z) = ||z||_2^2 in lines 480-484 and would force V_f(r) = +infinity for all r > 0) to 'non-negative measurable f', and also exports the intermediate global maximum bound p_Y(y) <= p_Y(0) for all y in R^N.",
+    "analysis": {
+      "summary": "The unconditionally audited Lean theorem Assembly.prop_sym implies Proposition 3 and strictly strengthens it by replacing the manuscript's erroneous 'integrable f' hypothesis with 'measurable f' (as actually required by the proof and by Corollary 1's application to MSE) and exposing the intermediate bound p_Y(y) <= p_Y(0).",
+      "scope": "Covers all symmetric L^2 probability densities on R^N and all non-negative Borel-measurable difference distortions f(x - y), for every r in R (including cases where V_f(r) = infinity). A manuscript edit ('prop-sym-measurable-f') is proposed to replace 'non-negative integrable f' with 'non-negative measurable f' on line 465.",
+      "cases": [
+        {
+          "case": "C1-C2, C4-C8: Symmetric L^2 density, canonical convolution density p_Y, p_Y(0) = E[p_X(X)], and F_tilde(r) <= p_Y(0) V_f(r)",
+          "paper": "Symmetric density p_X with E[p_X(X)] < inf; p_Y(0) = E[p_X(X)] and F_tilde_{D,rho}(r) <= p_Y(0) V_f(r).",
+          "lean": "Measurable non-negative symmetric density pX integrating to 1 with pX^2 integrable; proves diffDensity pX 0 = integral mu pX, forall y, diffDensity pX y <= diffDensity pX 0, and ENNReal bound for all r.",
+          "why": "Faithfully captures all stated density hypotheses and both conclusions (using the canonical continuous convolution density and ENNReal volume to handle V_f(r) = top cleanly).",
+          "kind": "agrees"
+        },
+        {
+          "case": "C3: Distortion kernel f ('non-negative integrable f' vs. 'non-negative measurable f')",
+          "paper": "States 'for non-negative integrable f' (line 465), then immediately applies Proposition 3 to non-integrable f(z) = ||z||_2^2 (lines 480-484).",
+          "lean": "Assumes only Measurable f and forall x, 0 <= f x (strictly weaker hypothesis -> strictly stronger theorem).",
+          "why": "Every Lebesgue-integrable f >= 0 on R^N has V_f(r) = +infinity for all r > 0 by Markov's inequality, and MSE f(z) = ||z||_2^2 is not integrable; dropping integrability strictly strengthens the theorem and makes Corollary 1's invocation of Proposition 3 valid.",
+          "kind": "stronger"
+        }
+      ],
+      "default_assessments": {
+        "d2c0db05d186cd0a7c877aa6eb73322d1ed09e6d748151b931d61cf16c57ce3e": {
+          "status": "justified",
+          "explanation": "Integrability of pX^2 and translation invariance of Lebesgue measure put pX and pX(. - y) in L^2(volume), so pX(x) * pX(x - y) is volume-integrable for every y (proved in Proofs/PropSym.lean)."
+        },
+        "e1448f05abf6a27bc6fd878c1d6e7161c0f6b2508340e49460a97945c7d13379": {
+          "status": "justified",
+          "explanation": "Hypothesis lintegral (ENNReal.ofReal (pX x)) = 1 makes mu and mu.prod mu probability measures, so ENNReal.toReal never hits top."
+        },
+        "216ed157ea978f497ad9d8577a74b0d6af4d101b5245ddb6052bf96dfa6129ac": {
+          "status": "justified",
+          "explanation": "ENNReal.ofReal is applied only to non-negative quantities pX(x), pdd >= 0, and diffDensity pX 0 = integral pX^2 >= 0."
+        },
+        "a505afd4a08fa9f05f3c4b0b8a0f9a02fa10b193b25365e39996ab42fb31e059": {
+          "status": "justified",
+          "explanation": "Under mu = volume.withDensity (ofReal o pX), integrability of pX w.r.t. mu is equivalent to integrability of pX^2 w.r.t. volume, which is an explicit hypothesis."
+        }
+      },
+      "advice": "Approve the Lean formalization and accept the proposed manuscript edit ('prop-sym-measurable-f') changing 'non-negative integrable f' to 'non-negative measurable f' on line 465.",
+      "suggested_feedback": "Good catch on line 465: 'non-negative integrable f' should be 'non-negative measurable f' so Proposition 3 applies to MSE f(z) = ||z||_2^2."
+    }
+  },
+  "cor:gaussian": {
+    "bindings": {
+      "paper": "d48e184cd6b70ffbecaeffdc5310f8d81236da0f9a3476b2b465b6fce789ead5",
+      "statement": "c1e03953145b94a3b31d706243a353658721af27f757100e2b2f6259b0941b17",
+      "expected": "Statements.cor_gaussian",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "a026b82684444bda8824cdb5fd108357b0f89ba8cbce44488262978982ab5931"
+    },
+    "paper_refs": "main_2026_v5_sign_corrected.tex:487-492 (Section 3.3, Corollary 1); proof at lines 494-497; MSE setup at lines 480-486; Prop. 2 at lines 363-368; Lemma 1 at lines 446-452; Prop. 3 at lines 465-471",
+    "lean_refs": "Statements.cor_gaussian (Statements/Claims.lean:67-78); Statements.mvGaussianDensity, Statements.mvGaussianMeasure (Statements/Defs.lean:42-51); Statements.mseDist (Statements/Defs.lean:11-13); Statements.betaFun (Statements/Defs.lean:34-36)",
+    "paper_reading": "Obligation inventory for Corollary 1: (C1) Ambient dimension N >= 1 and codebook size L >= 1 (inherited from Sec. 3.2 and required by 1/N). (C2) Multivariate Gaussian distribution D = N(0, Sigma) on R^N (implicitly symmetric positive definite Sigma so p_Y(0) = (4pi)^(-N/2) det(Sigma)^(-1/2) exists; singular PSD Sigma gives det(Sigma) = 0 and trivial bound 0 <= mu_L). (C3) Inherited unnormalized MSE distortion rho(x, y) = ||x - y||_2^2 (lines 480-486). (C4) Inherited expected RCQ distortion mu_L for L i.i.d. codewords drawn from N(0, Sigma). (C5) Gamma and Beta special functions. (C6) Conclusion: mu_L >= (8/N) * Gamma(N/2 + 1)^(2/N) * det(Sigma)^(1/N) * B(L + 1, 2/N).",
+    "lean_reading": "Universally quantifies over N, L : Nat with hL : 0 < L, S : Matrix (Fin N) (Fin N) Real, assuming 0 < N and S.PosDef (symmetric positive definite). Concludes ENNReal.ofReal ((8 / N) * (Real.Gamma (N / 2 + 1)) ^ (2 / N) * (S.det) ^ (1 / N) * betaFun (L + 1) (2 / N)) <= expectedRcqDistortion hL (mvGaussianMeasure S) mseDist, where mvGaussianMeasure S is the Lebesgue measure weighted by the standard N(0, S) density and mseDist x y = sum_i (x i - y i)^2. Standard classical axioms.",
+    "result": "match",
+    "needs_author_confirmation": true,
+    "analysis": {
+      "summary": "The unconditionally audited Lean theorem Assembly.cor_gaussian matches Corollary 1 verbatim for all positive dimensions N >= 1, codebook sizes L >= 1, and non-degenerate positive-definite covariance matrices S.PosDef, composed directly from Proposition 3 and Lemma 1 via Assembly.lean.",
+      "scope": "Covers all non-degenerate zero-mean multivariate Gaussians N(0, Sigma) on R^N (N >= 1, Sigma positive definite) under unnormalized MSE distortion ||x - y||_2^2. Degenerate positive-semidefinite Sigma with det(Sigma) = 0 (where the bound reduces to 0 <= mu_L) is excluded by S.PosDef.",
+      "cases": [
+        {
+          "case": "C1, C3-C6: Dimension N >= 1, L >= 1, MSE distortion ||x - y||_2^2, and Beta/Gamma constant",
+          "paper": "Under unnormalized MSE distortion ||x - y||_2^2, mu_L >= (8/N) Gamma(N/2 + 1)^(2/N) det(Sigma)^(1/N) B(L + 1, 2/N).",
+          "lean": "For 0 < N, 0 < L, mseDist x y = sum_i (x i - y i)^2, concludes ENNReal.ofReal ((8 / N) * Gamma(N/2 + 1)^(2/N) * S.det^(1/N) * betaFun (L + 1) (2 / N)) <= expectedRcqDistortion hL (mvGaussianMeasure S) mseDist.",
+          "why": "Exact clause-by-clause agreement on the constant 8/N, exponents, Gamma and Beta factors, and unnormalized MSE distortion.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C2: Positive definiteness of covariance matrix Sigma",
+          "paper": "Writes 'Suppose D ~ N(0, Sigma)' without stating Sigma > 0 explicitly, while the proof evaluates p_Y(0) = (4pi)^(-N/2) det(Sigma)^(-1/2).",
+          "lean": "Explicitly requires S.PosDef (symmetric positive definite), ensuring det(S) > 0 and existence of the density mvGaussianDensity S.",
+          "why": "Matches the non-degenerate regime required by the manuscript's proof; the excluded singular PSD case (det(Sigma) = 0) yields only the trivial 0 <= mu_L bound.",
+          "kind": "restriction",
+          "needs_author_confirmation": true
+        }
+      ],
+      "default_assessments": {
+        "1e19d2273c5d7b0706ab856ff6ff6dba3287e02e40a3e7b5f781e4e5114e8a91": {
+          "status": "justified",
+          "explanation": "0 < L and 0 < N ensure L + 1 + 2/N > 0, so Real.Gamma (L + 1 + 2/N) > 0 (never 0)."
+        },
+        "5ade5b012a629ddfd5b348444144e96757910d51901b33d5864d9e346d24aa81": {
+          "status": "justified",
+          "explanation": "Under 0 < N, 0 < L, and S.PosDef (giving S.det > 0), every factor inside ENNReal.ofReal is strictly positive."
+        },
+        "674513609ee6fbc250c9c6285fc2a84912872a04d73ac0af84a95db709a910fa": {
+          "status": "justified",
+          "explanation": "All divisions are by (N : Real) (nonzero by 0 < N) or constant 2."
+        },
+        "075628c5a19b43301338af806ed534e5f949ba2227a77c9fe8e295d58195f78a": {
+          "status": "justified",
+          "explanation": "mseDist x y = sum_i (x i - y i)^2 >= 0 ensures codebookMin >= 0 everywhere."
+        },
+        "2f37dc6e7cddad9a9403bbadbeb9c3ca5df6532a15bd16d3c8483a85bf3cfe7d": {
+          "status": "justified",
+          "explanation": "S.PosDef guarantees S.det > 0, so S is invertible and S^(-1) never triggers the singular-matrix default."
+        },
+        "50eb51e8743f05c237924e7bb9b75c672f345100cdd0398facdd2a828bca7d22": {
+          "status": "justified",
+          "explanation": "Matrix.inv is applied only to S under S.PosDef (IsUnit S.det), so S^(-1) is the true inverse."
+        },
+        "c81512fed026c24d4a3f3ebf397d4515f6b30155bce3dd63f72b74f0f0389991": {
+          "status": "justified",
+          "explanation": "mvGaussianDensity S x is a product of strictly positive factors under S.PosDef, so ENNReal.ofReal never clamps a negative real."
+        }
+      },
+      "advice": "Confirm that Corollary 1 is intended for non-degenerate positive-definite covariance matrices Sigma > 0 (the degenerate det(Sigma) = 0 case is trivial).",
+      "suggested_feedback": "I confirm Corollary 1 assumes positive-definite covariance Sigma > 0 and unnormalized MSE distortion ||x - y||_2^2."
+    }
+  },
+  "cor:sparse": {
+    "bindings": {
+      "paper": "fd30830735e9a07f1637a512f7eef03dd6f15720e41ac3118a45600f30f46d4f",
+      "statement": "65bbbb9dca39ba6aa7e389afabd67738d4231b2143281b43ab6f5c514647c215",
+      "expected": "Statements.cor_sparse",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "a026b82684444bda8824cdb5fd108357b0f89ba8cbce44488262978982ab5931"
+    },
+    "paper_refs": "main_2026_v5_sign_corrected.tex:531-533 (Section 3.3, Corollary 2); sketch proof at lines 535-547; MSE setup at lines 480-486; Lemma 1 at lines 446-452",
+    "lean_refs": "Statements.cor_sparse (Statements/Claims.lean:80-90); Statements.kSparseMeasure, Statements.sparseCoordMeasure (Statements/Defs.lean:53-64); Refutation theorem Proofs.cor_sparse_false : ¬ Statements.cor_sparse (Proofs/CorSparseRefutation.lean:13-214)",
+    "paper_reading": "Obligation inventory for Corollary 2: (C1) Integers N, k with k >= 1 and N >= 2k. (C2) Variance parameter sigma > 0 (implicit; sigma = 0 gives trivial 0 <= 0). (C3) Codebook size L >= 1 (inherited from Prop. 2). (C4) k-sparse distribution D on R^N: choose a size-k support S subset {1,...,N} uniformly among all C(N, k) subsets, draw entries on S i.i.d. ~ N(0, sigma^2), and set entries off S to 0. (C5) Unnormalized MSE distortion rho(x,y) = ||x - y||_2^2 and expected RCQ distortion mu_L. (C6) Gamma and Beta functions. (C7) Stated conclusion: mu_L >= (8 sigma^2 / k) * C(N, k) * Gamma(k/2 + 1)^(2/k) * B(L + 1, 2/k). CRITICAL MATHEMATICAL FINDING: The stated inequality is FALSE. At k = 1, N = 2, L = 1, sigma = 1 (satisfying N >= 2k), exact mu_1 = E[||X - C_1||_2^2] = 2*sigma^2 = 2, whereas the stated RHS is 8 * 2 * (sqrt(pi)/2)^2 * (1/6) = 2*pi/3 ~ 2.094 > 2; moreover, as N -> inf with fixed k, L, sigma, RHS diverges as C(N, k) while mu_L <= mu_1 = 2k*sigma^2 stays constant. The sketch proof has three defects: (a) wrong-direction asymptotic lower bound F_tilde(r) >= ... + O(r^((k+1)/2)) when Lemma 1 needs a global upper bound on [0, beta^(-1/alpha)], (b) dropped 2/k exponent on C(N, k), and (c) typo 'two variables X_1 can intersect on anywhere from 0 to 2k elements' (should be 0 to k).",
+    "lean_reading": "Statements.cor_sparse faithfully formalizes the exact manuscript claim: for all N, k, L : Nat with 0 < L, 0 < k, 2 * k <= N, and sigma > 0, ENNReal.ofReal ((8 * sigma^2 / k) * C(N, k) * Gamma(k/2 + 1)^(2/k) * betaFun (L + 1) (2/k)) <= expectedRcqDistortion hL (kSparseMeasure N k sigma) mseDist. Because this statement is mathematically false, it cannot be proved; instead, Proofs.cor_sparse_false (audited in evidence/audit-cor-sparse-refutation.json) formally proves ¬ Statements.cor_sparse using the explicit counterexample N = 2, k = 1, L = 1, sigma = 1 (exact mu_1 = 2 < 2*pi/3). Standard classical axioms.",
+    "result": "difference",
+    "actor": "Author",
+    "issue": "Corollary 2 is mathematically false as stated and has been formally refuted in Lean 4 (Proofs.cor_sparse_false : ¬ Statements.cor_sparse, counterexample k = 1, N = 2, L = 1, sigma = 1 giving mu_1 = 2 < 2*pi/3).",
+    "next": "Revise Corollary 2 in the manuscript (see Manuscript edit 'cor-sparse-false-bound') to a mathematically valid bound (e.g., a large-L asymptotic lower bound using a true global upper bound on F_tilde(r) with the corrected C(N, k)^(2/k) factor), then re-import and formalize the revised edition.",
+    "analysis": {
+      "summary": "Statements.cor_sparse faithfully encodes Corollary 2 as written in the manuscript, and Proofs.cor_sparse_false formally refutes it in Lean 4 (¬ Statements.cor_sparse) via the explicit counterexample k = 1, N = 2, L = 1, sigma = 1 where mu_1 = 2 < 2*pi/3. Corollary 2 remains blocked (unprovable as stated) pending author revision.",
+      "scope": "The Lean statement matches Corollary 2 clause-for-clause (with explicit 0 < k, 0 < L, 0 < sigma), and the audited refutation theorem Proofs.cor_sparse_false rules out any proof of the stated bound. Even fixing the dropped 2/k exponent on C(N, k) still fails at L = 1 (giving 4*pi/3 ~ 4.189 > 2 at k = 1, N = 2) because the small-r leading term of F_tilde(r) does not globally upper-bound F_tilde(r) on [0, beta^(-2/k)].",
+      "cases": [
+        {
+          "case": "C1-C6: k-sparse Gaussian distribution, dimensions N >= 2k, k >= 1, L >= 1, sigma > 0, and MSE distortion",
+          "paper": "k-sparse vector in R^N (N >= 2k) with uniform size-k support and i.i.d. N(0, sigma^2) non-zero entries under MSE distortion ||x - y||_2^2.",
+          "lean": "kSparseMeasure N k sigma with 0 < k, 2 * k <= N, 0 < L, 0 < sigma, and mseDist x y = sum_i (x i - y i)^2.",
+          "why": "Faithful formalization of the manuscript's model (with implicit positivity guards 0 < k, 0 < L, 0 < sigma made explicit).",
+          "kind": "agrees"
+        },
+        {
+          "case": "C7: Stated lower bound mu_L >= (8 sigma^2 / k) C(N, k) Gamma(k/2 + 1)^(2/k) B(L + 1, 2/k) — FORMALLY REFUTED",
+          "paper": "Claims mu_L >= (8 sigma^2 / k) C(N, k) Gamma(k/2 + 1)^(2/k) B(L + 1, 2/k) for all N >= 2k and all L >= 1.",
+          "lean": "Statements.cor_sparse states this exact inequality, and Proofs.cor_sparse_false proves ¬ Statements.cor_sparse (audited in evidence/audit-cor-sparse-refutation.json): at N = 2, k = 1, L = 1, sigma = 1, exact mu_1 = 2 while the claimed lower bound is 2*pi/3 > 2.",
+          "why": "For any L >= 1, mu_L <= mu_1 = E[||X - C_1||_2^2] = 2k*sigma^2 (constant in N), while the stated RHS diverges as C(N, k) and already exceeds mu_1 at the minimal case k = 1, N = 2, L = 1. The sketch proof misapplies Lemma 1 to a wrong-direction small-r asymptotic lower bound and drops the 2/k exponent on C(N, k).",
+          "kind": "weaker conclusion"
+        }
+      ],
+      "default_assessments": {
+        "1e19d2273c5d7b0706ab856ff6ff6dba3287e02e40a3e7b5f781e4e5114e8a91": {
+          "status": "justified",
+          "explanation": "0 < L and 0 < k imply L + 1 + 2/k > 0, so Real.Gamma (L + 1 + 2/k) > 0."
+        },
+        "e75e7ba087be917145a4334a5a4b2d76036cde74c420cb4481ff172c29cecad6": {
+          "status": "justified",
+          "explanation": "Under 0 < k, 2*k <= N, 0 < L, and 0 < sigma, every factor inside ENNReal.ofReal is strictly positive."
+        },
+        "c67178426b0a23b36f67663c5d980646e9db496996e5001948e60a63f11070a3": {
+          "status": "justified",
+          "explanation": "Divisions are by (k : Real) (nonzero by 0 < k) or constant 2."
+        },
+        "075628c5a19b43301338af806ed534e5f949ba2227a77c9fe8e295d58195f78a": {
+          "status": "justified",
+          "explanation": "mseDist x y >= 0 ensures codebookMin >= 0 everywhere."
+        },
+        "bed183a5f972847958fd6e1c05cdbbfe413d20394b580d11475f87d3992213a8": {
+          "status": "justified",
+          "explanation": "Under 0 < k and 2*k <= N we have k <= N, so Nat.choose N k >= 1 is strictly positive and finite in ENNReal."
+        }
+      },
+      "advice": "Do NOT approve Corollary 2 as stated: it is formally refuted in Lean 4. Revise the manuscript statement and sketch proof per Manuscript edit 'cor-sparse-false-bound' to use a valid global upper bound on the k-sparse PDD (or an explicit large-L asymptotic bound with the corrected C(N, k)^(2/k) exponent).",
+      "suggested_feedback": "Corollary 2 is false as written (counterexample k=1, N=2, L=1, sigma=1 gives mu_1 = 2 < 2*pi/3). I will revise Corollary 2 and its sketch proof to state a mathematically valid bound."
+    }
+  }
+}
