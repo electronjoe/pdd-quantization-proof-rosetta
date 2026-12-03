@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "title": "Pairwise distortion distribution for compression and quantization",
+  "authors": [
+    "Carl Nuzman",
+    "Jeongmin Chae",
+    "Kursat Rasim Mestav",
+    "Urbashi Mitra"
+  ],
+  "citation_details": "arXiv:2611.11967v1 (Nov 2026; sign-corrected TeX source main_2026_v5_sign_corrected.tex)",
+  "edition": "arXiv:2611.11967v1",
+  "revision": "2611.11967v1",
+  "publication": "https://arxiv.org/abs/2611.11967v1",
+  "paper_overview": "This paper introduces the pairwise distortion distribution (PDD) and its small-radius scaling exponent, the pairwise dimension (PD), generalizing the Grassberger\u2013Procaccia correlation integral from Euclidean distance to arbitrary non-negative distortion measures. It establishes two main theoretical links: (1) for power-of-norm distortions, the scaled PD lower-bounds the R\u00e9nyi information dimension (RID) and hence rate-distortion dimension; and (2) for random codebook quantization (RCQ) with L i.i.d. codewords, an integral transform of the PDD lower-bounds the expected quantization distortion. The paper then specializes the RCQ bound to power-law PDD upper bounds, symmetric absolutely continuous densities, multivariate Gaussian sources, and k-sparse Gaussian vectors. All six inventoried claims are established theoretical statements (no open conjectures); our formal audit verifies five of the six claims in Lean 4 while uncovering a mathematical counterexample refuting Corollary 2 as stated and an overly restrictive integrability hypothesis in Proposition 3.",
+  "folio": {
+    "short_title": "Pairwise Distortion Distribution for Compression & Quantization",
+    "featured_claim": "prop:pdd_rcq",
+    "blurb": "An integral of the pairwise distortion distribution lower-bounds the expected error of L-codeword random codebook quantization, bridging intrinsic data geometry and rate-distortion performance.",
+    "figure": {
+      "path": "manuscript/figure1.png",
+      "alt": "Two side-by-side log-scale rate-distortion plots comparing PDD lower bounds, random codebook quantization, optimal R(D) curves for Gaussian vectors (N=2 and N=10), and Vision Transformer autoencoder MSE on MNIST.",
+      "caption": "Fig. 1. Rate-distortion performance comparison for Gaussian normal vectors (left) and MNIST data with a ViT-based autoencoder (right).",
+      "page": 4
+    }
+  },
+  "tex": [
+    {
+      "path": "manuscript/tex/main_2026_v5_sign_corrected.tex",
+      "sha256": "2b8c085c4724db46b01c41520547f05417c056b7879cf31860f806d1833f7620"
+    },
+    {
+      "path": "manuscript/tex/macros.tex",
+      "sha256": "153de3088b2cfdc520401affc26e4cec0b65349cb79dc8a29dd401cd3196610b"
+    }
+  ],
+  "pdf": {
+    "path": "manuscript/paper.pdf",
+    "sha256": "234eabd7c70c5004ea57b839d0154631d632eb3d23c1f6b5fbb41f554add2751"
+  },
+  "source_archive": {
+    "path": "manuscript/submission.source",
+    "sha256": "e4ccf5f515b1c95bc5905b5f884c958af02aca5d76655d322fe8281c70d0622c"
+  },
+  "environments": [
+    "claim",
+    "conjecture",
+    "corollary",
+    "lemma",
+    "proposition",
+    "theorem"
+  ],
+  "claim_order": [
+    "prop:dim_bound",
+    "prop:pdd_rcq",
+    "lemma:alpha",
+    "prop:sym",
+    "cor:gaussian",
+    "cor:sparse"
+  ],
+  "proof_work": {
+    "mode": "paper",
+    "profile": "quick"
+  },
+  "witness_search": "skip",
+  "hosting": {
+    "decision": "pending"
+  },
+  "reader": "reader.json",
+  "work": {
+    "prop:dim_bound": {
+      "status": "drafted",
+      "summary": "Drafted Proposition 1 statement in Statements/Claims.lean; passed Gate-1 statement audit.",
+      "step": "Gate-1 statement lock complete",
+      "next": "Formalize proof in Proofs/",
+      "updated": "2026-12-03T23:16:29Z",
+      "lean": "lean/Statements/Claims.lean",
+      "statement_check": {
+        "audit": "evidence/stmt-prop-dim-bound.json",
+        "package": "lean",
+        "expected": "Statements.prop_dim_bound"
+      }
+    },
+    "prop:pdd_rcq": {
+      "status": "drafted",
+      "summary": "Drafted Proposition 2 statement in Statements/Claims.lean; passed Gate-1 statement audit.",
+      "step": "Gate-1 statement lock complete",
+      "next": "Formalize proof in Proofs/",
+      "updated": "2026-12-03T23:16:29Z",
+      "lean": "lean/Statements/Claims.lean",
+      "statement_check": {
+        "audit": "evidence/stmt-prop-pdd-rcq.json",
+        "package": "lean",
+        "expected": "Statements.prop_pdd_rcq"
+      }
+    },
+    "lemma:alpha": {
+      "status": "drafted",
+      "summary": "Drafted Lemma 1 statement in Statements/Claims.lean; passed Gate-1 statement audit.",
+      "step": "Gate-1 statement lock complete",
+      "next": "Formalize proof in Proofs/",
+      "updated": "2026-12-03T23:16:29Z",
+      "lean": "lean/Statements/Claims.lean",
+      "statement_check": {
+        "audit": "evidence/stmt-lemma-alpha.json",
+        "package": "lean",
+        "expected": "Statements.lemma_alpha"
+      }
+    },
+    "prop:sym": {
+      "status": "drafted",
+      "summary": "Drafted Proposition 3 statement (with measurable f) in Statements/Claims.lean; passed Gate-1 statement audit.",
+      "step": "Gate-1 statement lock complete",
+      "next": "Formalize proof in Proofs/",
+      "updated": "2026-12-03T23:16:29Z",
+      "lean": "lean/Statements/Claims.lean",
+      "statement_check": {
+        "audit": "evidence/stmt-prop-sym.json",
+        "package": "lean",
+        "expected": "Statements.prop_sym"
+      }
+    },
+    "cor:gaussian": {
+      "status": "drafted",
+      "summary": "Drafted Corollary 1 statement in Statements/Claims.lean; passed Gate-1 statement audit.",
+      "step": "Gate-1 statement lock complete",
+      "next": "Formalize proof in Proofs/",
+      "updated": "2026-12-03T23:16:29Z",
+      "lean": "lean/Statements/Claims.lean",
+      "statement_check": {
+        "audit": "evidence/stmt-cor-gaussian.json",
+        "package": "lean",
+        "expected": "Statements.cor_gaussian"
+      }
+    },
+    "cor:sparse": {
+      "status": "drafted",
+      "summary": "Drafted exact Corollary 2 statement in Statements/Claims.lean; passed Gate-1 statement audit (preparing formal Lean refutation).",
+      "step": "Gate-1 statement lock complete",
+      "next": "Formalize Lean counterexample refuting Corollary 2",
+      "updated": "2026-12-03T23:16:29Z",
+      "lean": "lean/Statements/Claims.lean",
+      "statement_check": {
+        "audit": "evidence/stmt-cor-sparse.json",
+        "package": "lean",
+        "expected": "Statements.cor_sparse"
+      }
+    }
+  }
+}

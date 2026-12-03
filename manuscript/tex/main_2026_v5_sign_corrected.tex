@@ -1,0 +1,634 @@
+%%Note: this version is modified relative to the published version
+%%A sign error is corrected, showing that the PDD gives a lower bound on 
+%%RID, rather than an upper bound
+%change defintion of \fix macro to highlight the correction or not
+%% Nov 4, 2026
+
+\documentclass[9pt]{article}
+\usepackage{spconf,amsmath,graphicx}
+
+\usepackage[utf8]{inputenc} \usepackage{enumitem}
+%\setlist{nolistsep}
+\usepackage{IEEEtrantools}
+\usepackage{url}
+\usepackage[normalem]{ulem}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\usepackage{ifthen}
+%\bibliographystyle{IEEEbib}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{graphicx,color,epsfig,rotating,subfigure}       %\usepackage{amsmath}            
+\usepackage{algorithm,algcompatible,xcolor,cite}
+\usepackage{graphicx,color,epsfig,rotating,subfigure}
+\usepackage{amsfonts,amsmath,amssymb, bm}
+\usepackage{algorithm}
+\usepackage{subfigure}
+\usepackage{algpseudocode}
+% \newcommand{\pn}{\textcolor{teal}}
+
+%to remove comments:
+ \newcommand{\um}[1]{}    
+ \newcommand{\jm}[1]{} 
+ \newcommand{\cn}[1]{}
+ \newcommand{\km}[1]{}
+ %to put in comments
+%\newcommand{\um}[1]{\textcolor{blue}{UM: #1}}    
+%\newcommand{\jm}[1]{\textcolor{teal}{JM: #1}} 
+%\newcommand{\cn}[1]{\textcolor{red}{CN: #1}}
+%\newcommand{\km}[1]{\textcolor{blue}{KM: #1}}
+
+%macro for correcting the mistake
+\newcommand{\fix}[1]{#1} %don't highlight the change
+%\newcommand{\fix}[1]{\textcolor{red}{#1}} %highlight the change
+
+ 
+\input{macros}
+\usepackage{graphicx}
+\usepackage{tabularx,booktabs,hhline}
+\usepackage{hyperref}
+\usepackage{color, colortbl}
+\definecolor{LightCyan}{rgb}{0.88,1,1}
+\definecolor{lightgray}{gray}{0.95}
+\usepackage{multirow}
+\usepackage{soul} %for strikethrough
+\usepackage{amsthm}
+\newtheorem{assumption}{Assumption}
+%\Urlmuskip=0mu plus 1mu
+\usepackage{url}
+\def\UrlBreaks{\do\/\do-}
+\usepackage{breakurl}
+%\usepackage[breaklinks]{hyperref}
+\def \mM \mathbf{M}
+\def \mQ \mathbf{Q}
+\def \mS \mathbf{S}
+\def \mV \mathbf{V}
+\def \mU \mathbf{U}
+\def \mX \mathbf{X}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\newtheorem{proposition}{Proposition}
+\newcommand{\argmin}{\operatornamewithlimits{argmin}}
+\newcommand{\argmax}{\operatornamewithlimits{argmax}}
+
+\renewcommand{\subsubsection}[1]{\noindent {\bf #1. }}
+\renewcommand{\qedsymbol}{$\boxtimes$}
+
+\newcommand{\vqs}{\mathbf{V}_{QS}}
+\newcommand{\vqsh}{\hat{\mathbf{V}}_{QS}}
+\newcommand{\uqs}{\mathbf{U}_{QS}}
+\newcommand{\sqs}{\mathbf{\Sigma}_{QS}}
+\newcommand{\uM}{\mathbf{U}_{M}}
+\newcommand{\sM}{\mathbf{\Sigma}_{M}}
+\newcommand{\vM}{\mathbf{V}_{M}}
+\newcommand{\vMh}{\hat{\mathbf{V}}_{M}}
+\newcommand{\uMb}{\mathbf{U}_{M,\perp}}
+\newcommand{\sMb}{\mathbf{\Sigma}_{M,\perp}}
+\newcommand{\vMb}{\mathbf{V}_{M,\perp}}
+\newcommand{\vqsb}{\mathbf{V}_{QS,\perp}}
+\newcommand{\uqsb}{\mathbf{U}_{QS,\perp}}
+\newcommand{\sqsb}{\mathbf{\Sigma}_{QS,\perp}}
+\newcommand{\uA}{\mathbf{U}_{\mathbf{A}}}
+\renewcommand{\SNR}{\mathrm{{NSR}}}
+\newcommand{\bM}{\mathbf{M}}
+\newcommand{\bhatM}{\hat{\mathbf{M}}}
+\newcommand{\sA}{\mathbf{\Sigma}_{\mathbf{A}}}
+\newcommand{\vA}{\mathbf{V}_{\mathbf{A}}}
+%\newcommand{\jm}[1]{\textcolor{purple}{#1}}
+\newcommand{\Real}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\|{#1}\right\|}
+\newcommand{\Exp}[2]{E_{#1}\left[{#2}\right]}
+\newcommand{\Prob}[1]{P\left[{#1}\right]}
+\newcommand{\Probd}[2]{P_{#1}\left[{#2}\right]}
+\newcommand{\sD}{\mathcal{D}}
+\newcommand{\sC}{\mathcal{C}}
+\newcommand{\indic}[1]{1\left\{{#1}\right\} }
+\newcommand{\distort}[2]{d\left({#1},{#2}\right)}
+\newcommand{\dd}[1]{\nu\left( {#1}\right)}
+\newcommand{\pdd}[2]{\tilde{F}_{#1}\left( {#2}\right)}
+\usepackage{stackrel}
+
+\interdisplaylinepenalty=2500 
+%\pagestyle{plain}
+% ------------------------------------------------------------
+% Example definitions.
+% --------------------
+\def\x{{\mathbf x}}
+\def\L{{\cal L}}
+
+
+\makeatletter
+\def\blfootnote{\gdef\@thefnmark{}\@footnotetext}
+\makeatother
+
+% Title.
+% ------
+\title{Pairwise distortion distribution  for compression and quantization}
+
+% INTRINSIC DIMENSION MEETS LATENT DIMENSION: A PDD-BASED FRAMEWORK FOR AUTOENCODER DESIGN
+
+%
+% Single address.
+% ---------------
+
+\name{\vspace{-0.1in} Carl Nuzman$^{\star}$, Jeongmin Chae$^{\dagger}$, Kursat Rasim Mestav$^{\star}$,
+ and Urbashi Mitra$^{\dagger}$}
+ \vspace{0.5in}
+ 
+\address{$^\star$ Nokia Bell Labs\\$^\dagger$ Department of Electrical  \& Computer Engineering, University of Southern California
+}
+
+
+\begin{document}
+%\ninept
+%
+\maketitle
+
+\vspace{-0.1in}
+\begin{abstract}
+\vspace{-0.1in}
+Choosing the latent dimension is a critical challenge in data compression, where conventional hyperparameter optimization is costly and ad hoc. Intrinsic dimension provides a good alternative, which connects information-theoretic notions such as Renyi information dimension (RID) to rate-distortion dimension and random codebook compression. In this work, we introduce the \emph{pairwise distortion distribution (PDD)} and its asymptotic limit, \emph{pairwise dimension (PD)}, which generalize the correlation integral to general distortion measures. We show that PD bounds RID, and PDD provides a lower bound for random codebook quantization performance, which can guide a practical use for compression, quantization, and dimensionality reduction applications.
+\end{abstract}
+%
+\vspace{-0.05in}
+\begin{keywords}
+Data compression, Information dimension, Latent dimension, Quantization, Rate-distortion
+\end{keywords}
+%
+
+\blfootnote{Funded by one or more of the following grants: ARO W911NF1910269, ARO W911NF2410094,  NSF CIF-2311653, NSF CIF-2148313, NSF RINGS 2148313,  ONR N00014-22-1-2363, NSF DBI-2412522, and Resilient \& Intelligent NextG Systems (RINGS) program}
+
+\vspace{-0.15in}
+
+
+
+\section{Introduction}\label{sec:intro} 
+\vspace{-0.1in}
+Many applications such as representation learning, compression, and quantization rely on data having an intrinsic dimension much lower than the raw, or extrensic dimension. 
+\cite{andonie2019hyperparameter,liao2022empirical,campadelli2015intrinsic,berchtold2000independent}.Machine learning is a useful tool for finding such representations, in which the assumed intrinsic dimension is a key hyperparameter \cite{gong2019intrinsic}.  %Selecting the appropriate latent dimension is a critical design decision. 
+Conventional approaches address this by exhaustive search, which are computationally expensive and provides little insight on the geometry of the data \cite{bergstra2012random,hutter2019automated}.
+
+To address this, a large body of work focuses on estimating the intrinsic dimension (ID) of sets and of probability distributions, under various definitions \cite{KawaDembo1994}.   Estimators for sets include maximum likelihood estimation (MLE) \cite{levina2004maximum}, TWO-NN \cite{facco2017estimating}, and PCA-based approaches \cite{camastra2016intrinsic}, which leverage the local or global data statistics.  %In learning applications, data are often viewed as samples drawn from an unknown distribution, and notions of intrinsic dimension can be formalized for distributions\cite{KawaDembo1994}. 
+Two well known definitions for ID are the Hausdorff dimension and the box counting dimension \cite{camastra2016intrinsic,billingsley1960hausdorff,li2009improved}.
+The information dimension, or the Hausdorff information dimension (HID), is the smallest Hausdorff dimension among sets having probability 1. 
+
+%As one of data-driven approaches for the design of latent dimension, \emph{the intrinsic dimension} (ID) is leveraged, which characterizes the effective degrees of freedom of the data manifold \cite{levina2004maximum,facco2017estimating,camastra2016intrinsic}. Since the ID reflects the minimal latent dimensionality required to capture the underlying data structure, it provides a natural guideline for selecting the latent space size. 
+
+
+%In this work, we propose \emph{pairwise distance distribution} (PDD) based framework, which characterizes the entire distribution of pairwise distances of a given data set, capturing both local and global geometry. The proposed pairwise distance distribution (PDD) framework differs from other approaches; rather than relying only on local neighborhoods or linear variance, PDD characterizes the entire distribution of pairwise distances, capturing both local and global structure. Most importantly, PDD provides a functional connection between ID and random codebook quantization error, enabling not only performance estimation but also direct guidance for latent dimension selection.
+
+
+
+
+%but these calculations are computationally intensive. Our approach estimates Hessians at all points along this path by leveraging those computed at critical points, such as reactant, product, and transition state. However, this estimation is challenging because the mathematical relationship between Hessians at different points has yet to be fully established. Developing reliable Hessian completion methods could significantly reduce computational costs, making accurate tunneling calculations more accessible for complex systems.
+
+
+
+%In chemical kinetics, understanding and predicting reaction rates is fundamental, as it directly influences the design of catalysts, the optimization of industrial processes, and the comprehension of biological mechanisms. Quantum tunneling, particularly in reactions involving light atoms like hydrogen, can significantly affect these rates, making accurate tunneling coefficient calculations essential\cite{fernandez2007variational}. The intrinsic reaction coordinate (IRC) represents the most energetically favorable pathway a chemical reaction follows as it progresses from reactants to products\cite{fukui1970formulation}. Along this pathway, the Hessian matrix, which contains second-order derivatives of the potential energy, plays a critical role in capturing the curvature of the potential energy surface. Calculating the full Hessian at every point along the IRC is computationally intensive, yet necessary for accurate tunneling calculations using advanced methods like small curvature tunneling (SCT).\cite{truhlar1984variational} Our approach seeks to estimate the Hessians at all points along the IRC by leveraging those computed at critical points, such as the reactant, product, and transition state. This estimation is challenging because the mathematical relationship between Hessians at different points is not yet fully established. Developing reliable methods for Hessian completion could dramatically reduce computational costs, making accurate tunneling calculations more accessible for complex systems.
+
+In information theory, an important quantity is the Renyi information dimension (RID) \cite{renyi1961measures,wu2010renyi}. The RID of a random vector $X\in\Real^n$, for $m>0$, is defined in terms of a series of quantized versions $\left\langle X\right\rangle_m = \frac{\left\lfloor mX \right\rfloor }{m}$ as
+$d_I(X) = \lim_{m\to\infty} \frac{H\left( \left\langle X\right\rangle_m\right)}{\log m}$
+when the limit exists, where $H$ is the Shannon entropy.
+%This quantity has important information-theoretic properties. 
+The RID is connected in \cite{KawaDembo1994} to the asymptotic scaling of the rate distortion curve as distortion approaches zero, for a wide class of distortion measures. %It has also been shown to    quantifies fundamental limits of analog compression, that is the ability to encode a real vector into a real vector of smaller dimension, under regularity constraints on the encoder and decoder \cite{WuVerdu2010}. 
+In \cite{GrassProc1983}, the authors introduce the correlation integral and corresponding correlation dimension as computationally simpler alternatives to HID for quantifying the dimension of a distribution.
+%In \cite{GrassProc1983}, motivated by problems in analysis of chaotic systems, the authors define the correlation integral (a function of one variable) and corresponding correlation dimension (a number derived from the correlation integral) as method for quantifying the dimension of a distribution that is easier to compute than, say the, the HID.
+
+In this paper, we make connections between the correlation integral, the RID, and compression by generalizing the correlation integral from Euclidean distances to a general distortion measure. To this end, we introduce a new function called \emph{the pairwise distortion distribution (PDD)}, whose asymptotic limit defines a distortion-dependent notion of dimension referred to \emph{pairwise dimension (PD)}. Both PDD and PD are relatively easy to estimate from data and to derive analytically for known distributions.
+
+We show that when distortion is a power of a vector norm, the PD gives a \fix{lower bound} on the RID, and thus on the asymptotic behavior of the rate-distortion curve for a wide class of distortion functions. 
+A simple PDD-based computation \fix{also} yields a lower bound on the quantization performance of random quantization codebooks. Taken together, these properties suggest that the PDD-derived rate-distortion curve can be a good guide to the quantization performance, which we confirm via empirical experiments.
+
+%that can be expected for a given distribution and distortion measure. Empirical experiments verify the usefulness of this approach for some examples.
+
+\vspace{-0.2in}
+\section{Background}\label{sec:revprelim}
+\vspace{-0.1in}
+We review the correlation integral and correlation dimension, which are the key concepts for our framework. The definition below is modified from, but equivalent to, the version given in \cite{GrassProc1983}.
+
+\begin{definition}[Correlation Integral and Correlation Dimension {\cite{GrassProc1983}}]
+Let $X \sim \mathcal{D}$ be a random vector on $\mathbb{R}^N$.  
+For $r \geq 0$, the \emph{correlation integral} is defined as
+\begin{equation}
+\vspace{-0.02in}
+    C(r) \;=\; P_{X_1, X_2 \,\sim\, \mathcal{D}} \!\left[ \, \|X_1 - X_2\| \leq r \,\right],\vspace{-0.02in}
+\end{equation}
+where $X_1$ and $X_2$ are independent realizations of $X$. \km{Should we mention this definition is slightly modified but equivalent to the definition in the citation [8]?}\jm{Maybe we cite [8] as well?} \km{Oh, I actually meant [11], Grassberger Procaccia definition} \cn{Done }
+The \emph{correlation dimension} of $\mathcal{D}$, if the limit exists, is given as
+\begin{equation}
+    d_C(X) \;=\; \lim_{r \to 0} \frac{\log C(r)}{\log r}.
+\end{equation} 
+\end{definition}
+$C(r)$ is the cumulative distribution function of the random variable $Z \;=\; \|X_1 - X_2\|$,
+which represents the distance between two independent samples drawn from $\mathcal{D}$. In particular, if $X$ has an absolutely continuous distribution supported on a $d$-dimensional subset of $\mathbb{R}^N$, then $d_C(X) = d$.
+
+%A natural setting where the PDD becomes directly useful is in the analysis of random codebook quantization (RCQ) schemes. \cn{I think Definition 2 could just be formatted as a normal paragraph, without being called out as a  definition.}
+{While optimal codebooks achieve rate-distortion limits, its structure is difficult to characterize. Instead, we focus on the random codebook quantization scheme (RCQ), which provides a mathematically tractable baseline for PDD analysis. }
+{
+Let $\mathcal{C} = \{c_1, \dots, c_L\} \subset \mathbb{R}^N$ denote a quantization codebook with $L$ codewords. For a distortion measure $\rho(x,y)$,  a quantizer maps an input $X \sim \mathcal{D}$ to its nearest codeword, $j(X) = \arg\min_{n} \rho(X, c_n)$. The mean distortion of the codebook is $\mu(\mathcal{C}) = \mathbb{E}_{X \sim \mathcal{D}}\Big[\min_{n} \rho(X, c_n)\Big].$
+When the codebook $\mathcal{C}$ is generated randomly, with each codeword drawn independently from $\mathcal{D}$, the expected distortion over random codebooks is $\mu_L = \mathbb{E}_{\mathcal{C}}\big[\mu(\mathcal{C})\big].$}
+
+
+
+
+
+%Although not optimal, random codebooks provide a mathematically tractable baseline whose expected distortion can be expressed in terms of the PDD. This connection allows the PDD framework to link geometric properties of the data with fundamental rate–distortion behavior.
+
+
+%We show that pairwise distortion distribution (PDD) provides a bridge between geometric properties of data and compression performance. In particular, it naturally connects PDD to the analysis of random code book quantization (RCQ) schemes, where expected distortion can be expressed in terms of the probability of close pairs of data under $\rho$. 
+
+%Let $\mathcal{C} = \{c_1, \dots, c_L\}$ denote a quantization codebook with $L$ codewords drawn independently from $\mathcal{D}$ on $\mathbb{R}^{N}$.  
+%For a distortion measure $\rho(x,y)$, a quantizer maps an input $x \sim \mathcal{D}$ to its nearest codeword: $j(x) = \arg\min_{n} \rho(x, c_n).$
+%The resulting distortion for $x$ is $\rho(x, c_{j(x)})$.  Then, the mean distortion of the codebook is $\mu(\mathcal{C}) = \mathbb{E}_{x \sim \mathcal{D}}\Big[\min_{n} \rho(x, c_n)\Big].$ The expected distortion over random codebooks is $\mu = \mathbb{E}_{\mathcal{C}}\big[\mu(\mathcal{C})\big].$
+
+\vspace{-0.15in}
+\section{PDD-based framework}
+\vspace{-0.1in}
+We introduce a new distribution and its corresponding notion of dimension, which generalize the correlation integral by replacing the Euclidean distance with an arbitrary distortion measure $\rho(x,y)$. %We refer to these as the \emph{pairwise distortion distribution} (PDD) of $\mathcal{D}$ and the associated \emph{pairwise dimension} (PD), defined as follows.
+
+\begin{definition}[Pairwise Distortion Distribution and Pairwise Dimension]
+Let $X \sim \mathcal{D}$ be a random vector on $\mathbb{R}^N$, and let 
+$\rho:\mathbb{R}^N \times \mathbb{R}^N \to \mathbb{R}_{\ge 0}$ 
+be a distortion measure. {For $r \geq 0$,}
+the \emph{pairwise distortion distribution} (PDD) of $\mathcal{D}$ with respect to $\rho$ is defined as
+$\pdd{\mathcal{D},\rho}{r} 
+\;=\; P_{X_1,X_2 \sim \mathcal{D}}\!\left[ \rho(X_1,X_2) \leq r \right].$
+The corresponding notion of dimension, the \emph{pairwise dimension} (PD), is defined as
+\begin{equation}
+    \vspace{-0.03in}
+    d_P(\mathcal{D},\rho) 
+    \;=\; \lim_{r \to 0} 
+        \frac{\log \pdd{\mathcal{D},\rho}{r}}{\log r}.
+\end{equation}
+
+\end{definition}
+We now develop a tool for compression analysis, built upon two key fundamental relationships: (i) between the pairwise distortion distribution (PDD) and the Renyi information dimension (RID), and (ii) between PDD and random codebook quantization (RCQ).
+\vspace{-0.1in}
+\subsection{Connection between PDD and RID}
+%\cn{This is not necessarily the right location for this content: just putting it here for now}
+
+Proposition 4 in \cite{WuVerdu2010}
+ shows  an alternative representation for the RID that is closely related to PDD. For $p$-norm on $\Real^n$ with $1\leq p \leq \infty$,
+ $$\vspace{-0.02in}
+ d_I(X) = \lim_{r\to 0} \frac{\Exp{X_1}{\log \Probd{X_2}{\norm{X_1-X_2}_p\leq r}}}{\log r}
+ $$
+This connects the RID to probabilities of balls of size $r$ around random centers. \km{We could also mention how correlation distance or PDD is related to balls earlier to connect it with this. For example, the correlation integral is searching for neighbors in a ball.} \cn{Maybe leave out, due to space.} We show that PDD provides \fix{a lower bound} for RID.
+\begin{proposition}\label{prop:dim_bound}
+    For distortion functions of the form $\rho(x,y)=\norm{x-y}_p^\nu$, for $1 \leq p \leq \infty$ and $\nu > 0$, if both limits exist,
+ $$
+ \nu \, d_P(\mathcal{D},\rho) \,\fix{\leq}\, d_I(X).
+ $$
+\end{proposition}
+{\noindent\em Proof}: 
+%Define
+%$\alpha(r) = E_{{X_1}}{\log \Probd{X_2}{\norm{X_1-%X_2}_p \leq r}}.$ 
+%\km{Seems like we define $\alpha$ here and use it only once.} \cn{ok, fixed}
+For each $r$,
+\begin{IEEEeqnarray*}{rCl}
+\IEEEeqnarraymulticol{3}{l}{E_{{X_1}}{\log \Probd{X_2}{\norm{X_1-X_2}_p \leq r}}} \\ \quad
+ & = & 
+\Exp{X_1}{\log \Exp{X_2}{1\left\{ \norm{X_1-X_2}_p\leq r\right\}}} \\
+& \leq  &
+\log \Exp{X_1}{ \Exp{X_2}{1\left\{ \norm{X_1-X_2}_p\leq r \right\}}} \\
+& = &
+\log \Probd{X_1, X_2}{\rho(X_1,X_2)\leq r^\nu}
+\; = \; \log \pdd{\mathcal{D},\rho}{r^\nu}
+\end{IEEEeqnarray*} 
+
+\fix{Taking $r<1$ so that $\log r < 0$, dividing through by  $\nu \log r =  \log r^\nu$ on both sides, and taking the limit as $r\to 0$ gives the result. \qed}
+
+The \emph{ rate-distortion dimension} of a distribution is defined in \cite{KawaDembo1994} for distortions of the form $\rho(x,y) = \norm{x-y}^\nu$, as
+$$
+\vspace{-0.02in}
+d_R(\mathcal{D}) = \lim_{\epsilon \to 0} \frac{R_\mathcal{D}(\epsilon^\nu)}{-\log(\epsilon)}\vspace{-0.02in}
+$$ 
+
+where $R_\mathcal{D}(D)$ is the Shannon rate-distortion function for distribution $\mathcal{D}$.
+\km{Is $R_\mathcal{D}$ defined in the citation? We don't define it here.} \cn{fixed}
+The authors show that $d_R(\mathcal{D}) = d_I(\mathcal{D})$ for any $\nu > 0$ and any norm equivalent to $\norm{}_\infty$ (including $\norm{}_p$ for any $1\leq p \leq \infty$). Combining this result with Proposition~\ref{prop:dim_bound}, 
+we see that the asymptotic increase of $R_{\mathcal{D},\rho}(D)$ for small distortion $D$ can be \fix{lower} bounded based on $d_P(\mathcal{D},\rho)$.
+%Thus, with a sufficient number of distance pairs, %the PDD serves as an effective proxy for %characterizing the complexity of a dataset.
+Thus, the PDD curve near $r=0$ yields useful information about the effective dimension of a distribution from a rate-distortion point of view.
+
+%\section{Preliminaries}\label{sec:prelim}
+
+%Following \ref{}, a data set $\Omega \subseteq \mathbb{R}^{N}$ is said to have {\em intrinsic dimension (ID)} equal to $M$ if its elements lie entirely, without information loss, within a $M$-dimensional manifold of $\mathbb{R}^{N}$, where $M <N$.
+%There can exist many methods of the ID estimation \ref{CAMASTRA201626,facco2017estimating}. Among many proposed, we introduce a method called {\em pointwise dimension} that is closely related to our proposed method.
+
+%We introduce key concepts that the proposed method is based on.
+
+%\begin{definition}{\bf (Intrinsic Dimension (ID))} A data set $\Omega \subseteq \mathbb{R}^{N}$ is said to have {\em intrinsic dimension (ID)} equal to $M$ if its elements lie entirely, without information loss, within a $M$-dimensional manifold of $\mathbb{R}^{N}$, where $M <N$.
+%\end{definition}
+
+
+%\begin{definition}{\bf (Intrinsic pointwise dimension)}\label{def:id_pointwise} Let $B_{t}(\mathbf{x})$ be a closed ball of radius $t$ and centre the data point $\mathbf{x} \in \mathbb{R}^{N}$, if $P$ is a probability measure such that the
+%limit
+%\begin{align}
+%    q = \lim_{t\rightarrow0}\; \frac{\ln P\left(B_{t}(\mathbf{x})\right)}{\ln t},
+%\end{align} exists, then the limit $q$ is called the pointwise intrinsic dimension. 
+%\end{definition} The limit $q$ measures how the local scaling behavior of probability mass of the data grows as we zoom into smaller neighborhoods around a single data point. Thus, the ID reflects the complexity of the data manifold.
+
+ %While such random codebooks are not rate–distortion optimal \um{give cites}, they are mathematically tractable  \um{give cites} and can be directly analyzed, which we will demonstrate in Section~\ref{sec:theo_results}.
+
+%\section{PDD-based framework for latent dimension design}
+%In this section, we introduce the proposed framework for latent dimension design. Our goal is to identify an appropriate latent dimension of a given data set by leveraging the concept of intrinsic dimension introduced in Section~\ref{sec:prelim}. To characterize the geometry of a given data set, we first  propose \emph{pairwise distance distribution (PDD)} as a practical proxy.
+
+%\subsection{Pairwise Distance Distribution (PDD)}
+%\begin{definition}[Pairwise Distance Distribution (PDD)]
+%Let $x,y \sim \mathcal{D}$ be two independent random variables drawn from a probability distribution 
+%$\mathcal{D}$ on $\mathbb{R}^N$. 
+%For a distortion function $d:\mathbb{R}^N \times \mathbb{R}^N \to \mathbb{R}_{\ge 0}$, 
+%define the random variable $Z = d(x,y)$. The \emph{pairwise distance distribution (PDD)} is the probability distribution of $Z$. 
+%Its cumulative distribution function (CDF) is given by
+%\begin{align}
+%    F(t) = P[Z \leq t] = P[d(x,y) \leq t].
+%\end{align}
+%\end{definition}
+%We argue that if most pairwise distances are small, the data is highly concentrated and can be represented with fewer latent dimensions, whereas larger or more dispersed distances indicate a larger representational complexity. 
+
+
+ 
+\vspace{-0.15in}
+\subsection{Connection between PDD and RCQ}
+\vspace{-0.1in}
+%We next show that the PDD provides a guideline for selecting the latent dimension of a dataset. This is achieved by connecting PDD to the random codebook quantization error.
+We next show a connection between the PDD and the performance of random codebook quantization. 
+
+%\cn{I think bringing in some of the notation from the development I gave before will help clarify this section.  E.g. replace $d(x,y)$ with $\rho(x,y)$, use $\pdd{\mathcal{D},\rho}{t}$}
+
+\begin{proposition}\label{prop:pdd_rcq}
+Let $X \sim \mathcal{D}$ on $\mathbb{R}^N$ be a random vector. Generate a quantization codebook by drawing $L$ codewords $\left\{C_1,\ldots, C_L\right\}$ independently from $\mathcal{D}$. For a given distortion function $\rho(x,y)$, the expected distortion over random codebooks, $\mu_L = \mathbb{E}_{C \sim\mathcal{D}^L}\Big[\mathbb{E}_{X \sim \mathcal{D}}\Big[\min_{n} \rho(X, C_n)\Big]\Big],$ satisfies 
+\begin{align}\label{eq:lower_bound}
+    \mu_L \geq \int_0^\infty \left( 1-\pdd{\mathcal{D},\rho}{r}\right)^{L}\; dr.
+\end{align}
+\end{proposition}
+{\noindent\bf Remark.} $\pdd{\mathcal{D},\rho}{r}$ can be computed or bounded analytically for simple distributions (See e.g. Corollary~\ref{cor:gaussian} and \ref{cor:sparse}) or estimated empirically from sufficiently many samples from a dataset. 
+%It enables estimation of quantization performance directly from a dataset. 
+\cn{ Let's try to move the following sentence to somewhere else, where we should say more about how the bound can be useful} %In addition, for a target distortion level, the bound specifies the required number of effective bits (or equivalently, the codebook size). %Since each latent dimension in a quantized autoencoder contributes a fixed number of bits, this directly translates into an estimate of the minimum latent dimension needed to meet the target distortion, without training the model. Together, these properties make the proposed method a powerful and efficient tool for guiding the design of latent representations.
+
+\jm{I think we can write proof sketch instead in case we need space.} \cn{I agree}
+
+\noindent \emph{Proof:} 
+For given $x\in\Real^N$, define non-negative random variables $Y_n(x)=\rho({x},{C_n})$ with $C_n$ drawn independently from $\mathcal{D}$.
+%Note that $Y_n(x), Y_m(x)$ are mutually independent for $n\neq m$. 
+Denoting the CDF of $Y_n(x)$ as $F_{Y}(r;x)$, the  CDF of $\min_n Y_n(X)$ is $1-\left(1-F_{Y}(r;x)\right)^L$. We have
+\begin{align}
+ %\Exp{\mathcal{C}}{\min_{n} \rho\left(x,C_{n}\right)}  &=  
+ \Exp{\sC}{\min_n Y_n(r;x)}\nonumber &=  \int_0^{\infty} \left( 1-F_{Y}(r;x)\right)^L \, dr \nonumber\\
+%& =  \int_0^{\infty} \Prob{Y_1(x)\geq r}^L \, dr\nonumber \\
+& =  \int_0^\infty \left( \Exp{c\sim\sD}{\indic{\rho({x},{C_1})\geq r}}\right)^L \, dr \nonumber ,%\label{eq:e_c_d}
+\end{align} thus,
+%where (a) uses the identity $E\left[X\right]=\int_{0}^{\infty}\; P\left[X\geq t\right] \;dt$ for non-negative $X$. 
+%We have
+%\begin{align}
+%\rho &=  \Exp{\sC}{\Exp{x\sim\mathcal{D}}{\min_n \distort{x}{c_n}}}= \Exp{x\sim\mathcal{D}}{\Exp{\mathcal{C}}{\min_{n} d\left(x,c_{n}\right)}}.\label{eq:d_n}
+%\end{align}
+%Plugging \eqref{eq:e_c_d} into \eqref{eq:d_n}, the entire mean distortion can then be expressed 
+%By Fubini's theorem, we can exchange order of expectation to get
+\begin{eqnarray*}
+\mu_L 
+%& = & \Exp{X\sim\sD}{\Exp{C}{\min_n \rho(X,C_n)} } \\
+ & = & \Exp{X\sim\sD}{\int_0^\infty \left(\Exp{C_1\sim\sD}{\indic{\rho(X,C_1)\geq r}}\right)^L \, dr } \\
+%& = & \int_0^\infty \Exp{x\sim\sD}{\left(\Exp{c\sim\sD}{\indic{\distort{x}{c}\geq t}}\right)^L } \, dt \\
+%& \geq & \int_0^\infty \left( \Exp{X\sim\sD}{\Exp{C_1\sim\sD}{\indic{\rho(X,C_1)\geq r}}} \right)^L \, dr\\
+&\geq&\int_0^\infty \left( 1-P\left[\rho(X,C_1)\leq r\right]\right)^{L}\; dr,
+\end{eqnarray*}
+where the second line uses Jensen's inequality.\qed
+
+
+
+
+
+%\sout{\um{shouldn't the PDD be given as a definition as you have in Section 2?}}
+
+
+
+%\subsection{Intrinsic Dimension via PDD}
+%\um{are you proving an equivalence? giving an alternative definition?  this seems heuristic; and if they are related shouldn't $d$ be a function of $q$?
+%} 
+%\jm{While Def 2 characterizes ID via probability mass in a ball around one single fixed data point, PDD characterizes ID via the distribution of distances between two data points. There is no single fixed data point. PDD definition is pairwise, and ball definition is pointwise. The notions are closely related in a sence that both captures the local behavior but they are not equivalent. I understand that this can cause confusion for readers, we might better not provide Def 2?}
+
+
+
+%\subsection{Lower Bound via PDD}
+%\sout{\um{give lower bound as a proposition with assumptions then statement and then provide the proof?}}
+
+
+%We note that the role of this codebook is analogous to k-nearest neighbor (KNN) methods: in KNN, neighbors are chosen directly from the dataset, and local density is characterized through the distribution of distances to these neighbors. Likewise, in random codebooks, codewords are sampled independently from the underlying distribution, and the resulting distance distribution characterizes the distortion behavior of the quantizer. 
+
+
+%\um{this section is a little confusing are you deriving a further lower bound on the assumption of the scaling of the density wrt $d$ and then specializing for the three cases (gaussian, uniform, sparse? If so, then you need a further proposition and then corollaries, making it clear what is being substituted in which  more general result/equation}
+
+
+
+
+%\begin{definition}[Intrinsic dimension via PDD]\label{def:id_pdd}
+%Let $x, y \sim \mathcal{D}$ be two independent samples from a distribution $\mathcal{D}$ on $\mathbb{R}^N$. Then the \emph{intrinsic dimension} can be expressed in terms of the PDD as
+%\begin{equation}
+%d = \lim_{t \to 0} \frac{\ln P\big[d(x,y) \leq t\big]}{\ln t}.
+%\end{equation}
+%\end{definition}
+%We now relate the intrinsic dimension defined via PDD with Proposition~\ref{prop:1}.
+\vspace{-0.2in}
+\subsection{Additional analysis}
+\vspace{-0.1in}
+The pairwise dimension of $d_P(\mathcal{D},\rho)$ equals $d$ when 
+$
+\pdd{\mathcal{D},\rho}{r} \approx \beta r^d
+$
+for small $r$. More generally, bounds on the behavior of the PDD near $r=0$ bound the 
+behavior of the distortion $\mu_L$ of the random codebook as $L\to\infty$. 
+\vspace{-0.1in}
+\begin{lemma}\label{lemma:alpha}
+Let $X \sim \mathcal{D}$ on $\mathbb{R}^{N}$and suppose that $\pdd{\mathcal{D},\rho}{r} \leq \beta r^{\alpha}$ for some $\alpha>0$, $\beta > 0$. Then
+$$
+\mu_L \geq \alpha^{-1} \beta^{-1/\alpha} B(L+1,\alpha^{-1}),
+$$
+\km{where B is Beta function.}
+\end{lemma}
+In particular, $\mu_L$ scales as $(L+1)^{-1/\alpha}$ for large $L$.
+
+\noindent\emph{Proof.}
+\begin{align}
+    \mu_L &\geq \int_0^\infty \left( 1-\pdd{\mathcal{D},\rho}{r}\right)^{L}\; dr\\
+    &\geq \int_0^{\beta^{-1/\alpha}} \left( 1-\beta r^{\alpha}\right)^{L}\; dr \\
+    &= \alpha^{-1} \beta^{-1/\alpha}\int_{0}^{1}(1-\tau)^{L}\tau^{1/\alpha-1} d\tau\label{eq:lb_beta}
+    %&\geq \alpha^{-1} \beta^{-1/\alpha} \;B(L+1,1/\alpha), \label{eq:lb_beta}
+\end{align} 
+\km{[Edited] We could use equal sign in steps 8,9.}\jm{Agree. 8, 9 can be equality?}
+When the distortion function is a function of the difference between its arguments, $\rho(x,y) = f(x-y)$, and when $X$ has an absolutely continuous and symmetric distribution on $\Real^N$ with pdf $p_X(x)=p_X(-x)$, the bound on random codebook quantization can further be related to the volumes of balls in $\Real^N$ under the given distortion function.
+
+\begin{proposition}\label{prop:sym} Let $X\in\Real^N$ have absolutely continuous distribution $\mathcal{D}$ with density $p_X(x)=p_X(-x)$. Define distortion function $\rho(x,y)=f(x-y)$ for non-negative integrable $f$. Then if $\Exp{\mathcal{D}}{p_X(X)} < \infty$, 
+the density $p_Y$ of $Y = X_1-X_2$ satisfies $p_Y(0) = \Exp{\mathcal{D}}{p_X(X)}$, and we have
+$$
+\pdd{\mathcal{D},\rho}{r} \leq p_Y(0)\, V_f(r) 
+$$
+where $V_f(r)$ is the volume of the set $f(x)\leq r$.
+\end{proposition}
+\noindent\emph{Proof.}
+Defining $Y = X_1-X_2$ for iid $X$, the distribution of $Y$ is of the form $p_Y(y) = \int_{\Real^N} p_X(x)p_X(y-x) \, dx = \int_{\Real^N} p_X(x)p_X(x-y)\, dx$. 
+Considering the integral of non-negative quantity $(p_X(x)-p_X(x-y))^2$ over $\Real^N$, establishes that $p_Y(y) \leq p_Y(0) = \Exp{X}{p_X(X)}$ if that expectation exists.
+Finally, $\pdd{\mathcal{D},\rho}{r} = \Prob{f(Y)\leq r} \leq p_Y(0) V_f(r)$. \qed
+
+Combining Proposition~\ref{prop:sym} and Lemma~\ref{lemma:alpha}, the pairwise dimension and asymptotic quantization behavior can be characterized in terms of the scaling of volumes in $\Real^N$ under different distortion measures.
+
+For example, for a distortion measure $\rho(x,y) = \norm{x-y}_p^\nu$, we have $V_f(r) = \mbox{Vol}_p(r^{1/\nu})$ where $\mbox{Vol}_p(r)$ is the volume of the $p$-norm ball in $\Real^N$.
+For mean-squared error distortion $\rho(x,y)=\Vert x-y \Vert_2^2$, in particular, we have
+\begin{align}
+\pdd{\mathcal{D},\rho}{r} \leq \;& p_Y(0)\, \mbox{Vol}_2(r^{1/2})
+  =  p_Y(0) \cdot \frac{\pi^{N/2}}{\Gamma(N/2+1)}r^{N/2},\nonumber
+\end{align}
+\km{where $\Gamma$ is the Gamma function.}
+In the following, we analytically compute the corresponding lower bound for various types of distributions for $\mathcal{D}$ on $\mathbb{R}^{N}$.
+\begin{corollary}[Multi-variate Gaussian distribution]\label{cor:gaussian} Suppose  $\mathcal{D} \sim \mathcal{N}(0,\Sigma)$. Then, 
+\begin{align}
+    \mu_L \geq \frac{8}{N}\left(\Gamma(N/2+1)\right)^{2/N} \mbox{det}(\Sigma)^{1/N} B(L+1,2/N).\nonumber
+\end{align}
+
+\end{corollary}
+
+\emph{Proof:}
+The difference of two independent
+variables from the distribution is distributed as $\mathcal{N}(0,2\Sigma)$. Then, $p_Y(0)$ is 
+$(4\pi)^{-N/2}\; \mbox{det}(\Sigma)^{-1/2}$, and applying Lemma~\ref{lemma:alpha} gives the result. \qed
+
+This MSE lower bound scales with $\mbox{det}(\Sigma)^{1/N}$, i.e., the geometric mean of the eigenvalues of $\Sigma$.
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=16cm]{quantization6.png}
+   \vspace*{-0.2in}
+    {\caption{Rate-distortion performance comparision for Gaussian normal vectors and MNIST data.}}
+\vspace*{-0.1in}
+\end{figure*}
+
+
+
+%\begin{table}[t!]
+%    \begin{center}
+%    \begin{tabular}{c|c|c|c}
+%    \toprule
+%    Algorithm & MNIST & Cifar 10 & 1-sparse \\  \hline
+%    PDD  & 8 &  15 & 1 \\ \hline
+%     & 13.4 &  &  \\ \hline
+%    \bottomrule
+%    \end{tabular}
+%    \label{tb:tb1}
+%    \end{center}
+%    \caption{Algorithm comparison for different reactions.}
+%\end{table} 
+
+%\begin{corollary}(Uniform distribution.) If $x$ is uniform on a set $\mathcal{S} \subset \mathbb{R}^{N}$ with volume $V(\mathcal{S})$, then $p(\mathbf{x})=1/V(\mathcal{S})$ on $\mathcal{S}$. Then, for the difference $y$, the density at the origin is $p_y(0) = 1/V(\mathcal{S})$. Plugging this into \eqref{eq:lb}, we have
+%    \begin{align}
+%    \rho \geq \frac{2}{\pi N}\left(\frac{\Gamma(N/2+1)}{V(\mathcal{S})^{-1}}\right)^{2/N} B(L+1,2/N). \nonumber
+%\end{align}
+%\end{corollary}
+%The MSE bound scales with $V(\mathcal{S})^{2/N}$, reflecting the fact that larger support regions yield higher distortion.
+\begin{corollary}[$k$-sparse vectors]\label{cor:sparse} Suppose $X \in \mathbb{R}^{N}$ is a $k$-sparse random vector with $N\geq 2k$, where the $k$ non-zero elements are chosen uniformly at random from the set $\mathcal{S}=\{1,\dots,N\}$, and the non-zero coefficients are independent and identically distributed as $\mathcal{N}(0,\sigma^2)$. Then under MSE distortion,
+$\mu_L \geq \frac{8\sigma^2}{k}\binom{N}{k}\Gamma\left(\frac{k}{2}+1\right)^{2/k} B(L+1,2/k).$
+\end{corollary}
+
+\emph{Sketch proof:}
+The supports of two variables $X_1$ can intersect on anywhere from $0$ to $2k$ elements. Enumerating these possibilities, one can show that 
+%\cn{Withdrawn: Shouldn't the inequalty by less than in the display below?}
+{
+\begin{align}
+    \pdd{\mathcal{D},\rho}{r} &\geq\frac{1}{\binom{N}{k}}\cdot\frac{\gamma(k/2,r/4\sigma^2)}{\Gamma(k/2)} + O\left(r^{(k+1)/2}\right)\nonumber
+\end{align}}
+%\begin{align}
+    %\pdd{\mathcal{D},\rho}{r} &>
+    %\frac{1}{\binom{N}{k}}\cdot\frac{\gamma(k/2,r/4\sigma^2)}{\Gamma(k/2)} + \frac{\binom{N}{k}\binom{N-k}{k}}{\binom{N}{k}^2}\cdot\frac{\gamma(k,r/2\sigma^2)}{\Gamma(k)}\nonumber\\
+    %&\;\;\;\;\;\;\;\;\;\;\;\;\;+ \sum_{s=1}^{k-1} \frac{\binom{k}{s}\binom{N-k}{k-s}}{\binom{N}{k}}\cdot\frac{\gamma\left(\frac{2k-s}{2},\frac{r}{4}\right)}{\Gamma\left(\frac{2k-s}{2}\right)}.\label{eq:1-sparse}
+%\end{align} }
+Considering the behavior of $\gamma(m,r)$ for small $r$ and applying Lemma~\ref{lemma:alpha} yields the result. \qed
+
+\vspace{-0.15in}
+\subsection{Empirical estimation of the PDD}
+\vspace{-0.05in}
+Part of the motivation for using the PDD  is that it is relatively easy to estimate from data.
+When data is limited to a relatively small number  $K$ of samples $x_i$, it can make sense to use all $K(K-1)$ pairs (as in \cite{GrassProc1983}), $\hat{F}(r) = \frac{1}{K(K-1)} \sum_{i=1}^K \sum_{j\neq i} 1\left\{\rho(x_i,x_j) \leq r \right\}.
+$
+When many data samples are cheaply available, $2K$ samples can be used to form the estimate
+\begin{equation}\label{eqn:emp_est}
+\vspace{-0.02in}
+\hat{F}(r) = \frac{1}{K} \sum_{i=1}^K 1\left\{\rho(x_{2i-1},x_{2i}) \leq r \right\}
+\vspace{-0.02in}
+\end{equation}
+which converges faster for a given number of distortion evaluations and is more easily analyzed, as the sum of $K$ independent Bernoulli random variables. \km{These $x_{2i-1}, x_{2i}$ are different than above equation, right? There are K samples, but we get up to 2K here by random pair selection?} \cn{Yes. Modified text to clarify.}
+For this estimator, the coefficient of variation is $\sqrt{\frac{1-\pdd{\rho}{r}} {\pdd{\rho}{r} K}}$, from which confidence intervals may easily be computed. To estimate the PDD accurately for small values of $r$, we need $K\geq 1/\pdd{\rho}{r}$ pairs of samples. Future work will consider using methods such as importance sampling to increase the efficiency of estimating small values of the PDD.
+
+
+\vspace{-0.15in}
+\section{Numerical results}\label{sec:numerical}
+\vspace{-0.3cm}
+We illustrate the proposed framework on both synthetic and empirical datasets to begin to address two key questions:  
+\emph{(1) Does PDD provide a meaningful lower bound on quantization error?} and \emph{(2) Can PDD be used to estimate an appropriate latent dimension for data compression?}
+%\jm{I included descriptions of both the Gaussian and sparse vector cases, but we can remove one if needed.}
+For the synthetic case, {independent} gaussian vectors drawn from $\mathcal{N}(0,1)$ are generated with an ambient dimension of $N=2, 10$. For the empirical dataset, we employ the MNIST database of handwritten digits~\cite{lecun2010mnist}, representing each data sample with dimension $N=784$. %MNIST is particularly suitable for our evaluation as it is a widely used benchmark in machine learning and exhibits inherent sparsity in its pixel representations.  
+
+\subsubsection{Synthetic Data: Gaussian Vectors}
+We compare against two baselines: the random codebook scheme described in Section~\ref{sec:revprelim} and the optimal rate–distortion curve~\cite{max1960quantizing,cover2006elements}.  
+For the random codebook scheme, we generate a codebook $\mathcal{C}$ of size $L \times N$, where $L = 2^b$ and $b$ denotes the bit rate. Each codeword is constructed as a gaussian vector drawn from $\mathcal{N}(0,1)$. For each bit rate $b \in [1,15]$ and $L=2^{b}$, we analytically compute PDD in Corollary~\ref{cor:gaussian} with parameters $N=2, 10$, and $\Sigma=I$. The optimal rate–distortion curve for a Gaussian distribution is the classical result from Shannon’s rate–distortion theory\cite{cover2006elements}, that is $D(R)=\sigma^2 2^{-2b/N}$.
+
+
+
+
+\subsubsection{Empirical Data: MNIST with ViT-Based Autoencoder}
+%To evaluate performance, we generate 5,000 1-sparse vectors and, for each vector, identify the codeword in the codebook with the smallest Euclidean distance. The mean squared error (MSE) is then computed over all vectors. 
+%For each bit $b\in[1,15]$, we numerically compute PDD using \eqref{eq:1-sparse} with parameters $k=1$, $N=10$ and $\sigma^{2}=1$.
+We implement a Vision Transformer–based autoencoder (ViT-AE)~\cite{vaswani2017attention,han2021transformer} tailored for MNIST images of size $28\times 28$. Each image is divided into 28 patches of length 28, which are projected into a 128-dimensional embedding space. The encoder consists of 5 Transformer layers with 16 attention heads and MLP blocks of hidden size 256, producing a compact latent representation. For the latent dimension $d$, we experiment with multiple settings, specifically $d \in \{8, 16, 32\}$. This latent vector is quantized using a 2-bit uniform quantizer, restricting activations to four discrete levels, and then decoded through a symmetric Transformer to reconstruct the input while achieving efficient compression. Next, we compute the lower and upper bounds of the PDD framework.
+%\cn{Need to explain the upper and lower bounds come from confidence intervals on the empirically estimated PDD.} To this end, we randomly sample two MNIST data points, compute their squared distance, and repeat this procedure $K=6 \times 10^{4}$ times to obtain an empirical distribution of pairwise distances. \jm{We compute an approximate 95\% confidence intervals around the empirical CDF of PDD values.} 
+\cn{Is this revised description ok?}\jm{Yes.}
+We sampled $K = 10^6$ pairs of points from the MNIST dataset and estimated the PDD for various values of $r$ using \eqref{eqn:emp_est}. The 95\% upper and lower confidence intervals of the PDD estimate were then integrated to obtain upper and lower estimates of the right side of \eqref{eq:lower_bound}. \cn{Should we change the legend in the figure to "Upper estimate of PDD bound" and "Lower estimate of PDD bound"?} \jm{Yes, fixed.}
+
+%The CDF of the PDD is then evaluated to numerically approximate the integral in Eq.~\eqref{eq:lower_bound}.  
+
+
+%For MNIST dataset, we implement a Visual Transformer-based autoencoder \cite{vaswani2017attention,han2021transformer} tailored for MNIST images of size $28 \times 28$. Each image is divided into 28 patches of length 28, which are projected into a 128-dimensional embedding space. The encoder consists of 5 Transformer layers with 16 attention heads and MLP blocks of hidden size 256, producing a compact latent representation. For the latent dimension $d$, we experiment with multiple settings, specifically $d \in \{8,16,32\}$. Then, this latent vector is quantized using a 2-bit uniform quantizer, restricting activations to four discrete levels, and then decoded through a symmetric Transformer to reconstruct the input while achieving efficient compression. Next, we compute the lower and upper bounds of the MSE lower bound for quantization codebooks. To this end, we randomly sample two MNIST data points, compute their squared distance, and repeat this procedure 
+%$K$ times to obtain an empirical distribution of pairwise distances.
+%The CDF of the PDD is then evaluated to numerically approximate the integral in \eqref{eq:lower_bound}.
+
+\subsubsection{Performance analysis}
+Fig.~1 illustrates rate-distortion (MSE) curves for gaussian vectors and MNIST dataset. 
+In the case of gaussian vectors, on a $\log D(R)$ vs bits scale, the optimal R(D) curves decay linearly with slope $-2/N$. The slope directly reflects the intrinsic dimension of the gaussian data, which is $N$. Thus, when $N=2$, the curve shows steeper slope than $N=10$. The PDD curves are almost parallel to the optimal R(D) curves, consistent 
+with Proposition~\ref{prop:dim_bound}.
+%with fact that PDD inherits the same slope as the optimal curve. 
+This confirms that PDD captures the correct asymptotic scaling behavior. In addition, PDD provides a lower bound for the random codebook scheme, in alignment with Proposition~\ref{prop:pdd_rcq}. 
+
+%As expected, the MSE decreases with increasing bit rate, since the algorithm can identify codewords that more accurately represent each vector.
+%For the case of a 1-sparse vector, PDD indicates fairly good MSE estimates with respect to a random codebook scheme, which corresponds to our derivation in \eqref{eq:lower_bound}. To further evaluate the competitiveness of PDD, we compare its performance with the Lloyd–Max method, which is known to yield optimal scalar quantizers. This demonstrates that PDD provides a tight approximation to optimal schemes, while the random codebook approach exhibits a noticeable performance gap—particularly at low to moderate rates—highlighting the inefficiency of unstructured quantization. With $2^{12}$ codewords, the MSE is expected to approach zero. Table~1 shows the intrinsic dimension estimated using PDD with $d( \mathbf{x},\mathbf{y}) = \Vert \mathbf{x}-\mathbf{y}\Vert^2$. 
+Next, we introduce our method for identifying an appropriate latent dimension using PDD by leveraging its MSE performance estimate. For the MNIST dataset, the upper bound (ub) of PDD curve provides an accurate approximation of the MSE observed with a latent dimension $d \in \{8,16,32\}$ in the ViT-based autoencoder, demonstrating its effectiveness as a performance predictor. 
+{{One practical use of MSE estimate is predicting achievable distortion at a given bit rate. For example, with 20 bits (corresponding to a latent dimension at least 10), we expect MSE at least 0.1 for compression models. The gap between ViT-AE performance and PDD estimates suggests that the predictive MSE is more accurate at lower bits (smaller latent dimension), while at higher bits, we see room for improvements in ViT-AE. This predictive capability is powerful, as it enables us to anticipate both the latent dimension and the corresponding MSE prior to training. }}
+%One practical use of the MSE estimate is in determining the required latent dimension for a desired distortion level. For example, if the target distortion is $1.5\times10^{-1}$, the PDD upper bound indicates that at least 16 bits are needed. Since we employ 2-bit quantization in the autoencoder, this translates to a latent dimension of at least 8 (16/2) for the 2-bit quantized ViT-based autoencoder. This predictive capability is powerful, as it enables us to anticipate both the latent dimension and the corresponding MSE prior to training. 
+%\cn{I changed the following sentence to relative timing, since autoencoder training time is not necessarily optimized, depends on hardware, etc.} Importantly, 
+%in this example the PDD-based computation is orders of magnitude faster to run than the autoencoder training. 
+%\cn{Somewhere we should talk about challenges of scaling to larger number of bits, as future work.}
+
+%\jm{One challenge is to scale PDD framework to larger bit rates. The difficulty comes from the extreme lower tail of PDD, where reliable estimation requires many samples. For the future work, the importance sampling method \cite{} to estimate these rare events would be an interesting direction.} 
+%Moved this to the empirical estimation section - will remove from here for space
+
+%while training each autoencoder model takes roughly %24 hours, the PDD computation completes in about 5 %minutes, underscoring its practicality and %efficiency.
+
+
+
+\vspace{-0.2in}
+\section{Conclusions}
+\vspace{-0.1in}
+We introduced the pairwise distortion distribution (PDD) as a novel proxy to analyze data geometry, intrinsic dimension, and compression performance. We demonstrated that (1) PD provides \fix{a lower bound} for Renyi information dimension (RID) and (2) PDD yields a tractable lower bound on the random codebook quantization error, providing the direct performance estimate without model training. Our numerical results on gaussian vectors and MNIST dataset show that PDD can capture the right intrinsic scaling behavior as RID and predicts achievable distortion, providing a practical framework to estimate a good latent dimension for autoencoders. 
+
+
+
+
+\newpage
+%\section*{Acknowledgements}
+
+
+
+\bibliographystyle{IEEEbib}
+%\bibliography{ref_tensor}
+\bibliography{ref_id}
+\end{document}

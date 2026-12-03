@@ -1,0 +1,17 @@
+{
+  "candidate_dependencies": [],
+  "candidate_extra_claims": [],
+  "unmatched_pages": [
+    "prop:dim_bound",
+    "cor:sparse"
+  ],
+  "source_order_to_review": [
+    "main_2026_v5_sign_corrected.tex",
+    "macros.tex"
+  ],
+  "unvisited_tex": [
+    "IEEE-conference-template-062824.tex",
+    "sample.tex",
+    "saved_pieces.tex"
+  ]
+}

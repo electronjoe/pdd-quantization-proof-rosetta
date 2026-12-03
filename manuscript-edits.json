@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "edits": {
+    "prop-sym-measurable-f": {
+      "claim": "prop:sym",
+      "edition": "arXiv:2611.11967v1",
+      "location": "Section III-C, Proposition 3 (main_2026_v5_sign_corrected.tex:465)",
+      "original": "Define distortion function $\\rho(x,y)=f(x-y)$ for non-negative integrable $f$.",
+      "replacement": "Define distortion function $\\rho(x,y)=f(x-y)$ for non-negative measurable $f$.",
+      "reason": "Proposition 3 assumes $f$ is 'non-negative integrable', yet the manuscript immediately applies it to mean-squared error $f(z) = \\|z\\|_2^2$ (lines 480-484), which is not Lebesgue-integrable on $\\mathbb{R}^N$ for any $N \\ge 1$. The proof only uses measurability of $f$ so that the sublevel set $\\{y : f(y) \\le r\\}$ has a well-defined Lebesgue volume $V_f(r)$.",
+      "status": "Proposed"
+    },
+    "cor-sparse-false-bound": {
+      "claim": "cor:sparse",
+      "edition": "arXiv:2611.11967v1",
+      "location": "Section III-C, Corollary 2 and Sketch proof (main_2026_v5_sign_corrected.tex:531-547)",
+      "original": "\\begin{corollary}[$k$-sparse vectors]\\label{cor:sparse} Suppose $X \\in \\mathbb{R}^{N}$ is a $k$-sparse random vector with $N\\geq 2k$, where the $k$ non-zero elements are chosen uniformly at random from the set $\\mathcal{S}=\\{1,\\dots,N\\}$, and the non-zero coefficients are independent and identically distributed as $\\mathcal{N}(0,\\sigma^2)$. Then under MSE distortion,\n$\\mu_L \\geq \\frac{8\\sigma^2}{k}\\binom{N}{k}\\Gamma\\left(\\frac{k}{2}+1\\right)^{2/k} B(L+1,2/k).$\n\\end{corollary}\n\n\\emph{Sketch proof:}\nThe supports of two variables $X_1$ can intersect on anywhere from $0$ to $2k$ elements. Enumerating these possibilities, one can show that \n%\\cn{Withdrawn: Shouldn't the inequalty by less than in the display below?}\n{\n\\begin{align}\n    \\pdd{\\mathcal{D},\\rho}{r} &\\geq\\frac{1}{\\binom{N}{k}}\\cdot\\frac{\\gamma(k/2,r/4\\sigma^2)}{\\Gamma(k/2)} + O\\left(r^{(k+1)/2}\\right)\\nonumber\n\\end{align}}",
+      "replacement": "\\begin{corollary}[$k$-sparse vectors, corrected]\\label{cor:sparse}\n[Mathematical revision required: the stated non-asymptotic lower bound is false as written. For $k=1, N=2, L=1$ and any $\\sigma > 0$, exact $\\mu_1 = \\mathbb{E}[\\|X - C_1\\|_2^2] = 2\\sigma^2$, whereas the stated RHS evaluates to $\\frac{2\\pi}{3}\\sigma^2 \\approx 2.094\\sigma^2 > 2\\sigma^2$ and grows as $\\binom{N}{k} \\to \\infty$ with $N$ while $\\mu_L \\le \\mu_1 = 2k\\sigma^2$ is constant in $N$. Restrict to a valid large-$L$ asymptotic lower bound using a true global upper bound on $\\tilde{F}_{\\mathcal{D},\\rho}(r)$, fix the missing $2/k$ exponent on $\\binom{N}{k}$ in the asymptotic constant, reverse the PDD inequality direction from $\\ge$ to a valid global $\\le$ bound, and correct 'two variables $X_1$ can intersect on anywhere from $0$ to $2k$ elements' to 'two variables $X_1, X_2$ can intersect on $0$ to $k$ elements'.]\n\\end{corollary}",
+      "reason": "Formally refuted in Lean 4: Corollary 2 is mathematically false as stated. At $k=1, N=2, L=1$ (satisfying $N \\ge 2k$), exact $\\mu_1 = 2\\sigma^2 < \\frac{2\\pi}{3}\\sigma^2$ (RHS), and for fixed $k, L, \\sigma > 0$ the RHS diverges as $\\Theta(\\binom{N}{k})$ while $\\mu_L \\le \\mu_1 = 2k\\sigma^2$. Three distinct defects appear in the sketch proof: (1) Lemma 1 requires a global upper bound $\\tilde{F}(r) \\le \\beta r^\\alpha$ on $[0, \\beta^{-1/\\alpha}]$, whereas line 540 states a wrong-direction asymptotic lower bound $\\tilde{F}(r) \\ge \\dots + O(r^{(k+1)/2})$ (and even the leading term fails to globally upper-bound $\\tilde{F}(r)$ because disjoint-support terms dominate at moderate $r$); (2) inverting $\\beta r^{k/2}$ drops the $2/k$ exponent on $\\binom{N}{k}$; and (3) line 536 states two $k$-element supports 'intersect on anywhere from $0$ to $2k$ elements' (should be $0$ to $k$, with $X_1, X_2$).",
+      "status": "Proposed"
+    }
+  }
+}

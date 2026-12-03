@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "claims": {
+    "prop:dim_bound": {
+      "reference": "Proposition 1",
+      "page": 2,
+      "headline": true,
+      "summary": "For any power-of-norm distortion $\\rho(x,y) = \\|x - y\\|_p^\\nu$ with $1 \\le p \\le \\infty$ and $\\nu > 0$, the scaled pairwise dimension $\\nu\\, d_P(\\mathcal{D}, \\rho)$ lower-bounds the Rényi information dimension $d_I(X)$ whenever both limits exist.",
+      "sketch": "Using the Wu–Verdú ball-probability representation $d_I(X) = \\lim_{r \\to 0^+} \\frac{\\mathbb{E}_{X_1}[\\log P_{X_2}(\\|X_1 - X_2\\|_p \\le r)]}{\\log r}$, concavity of $\\log$ and Jensen's inequality give $\\mathbb{E}_{X_1}[\\log P_{X_2}(\\|X_1 - X_2\\|_p \\le r)] \\le \\log P_{X_1,X_2}(\\|X_1 - X_2\\|_p^\\nu \\le r^\\nu) = \\log \\tilde{F}_{\\mathcal{D},\\rho}(r^\\nu)$ for every $r > 0$. For $0 < r < 1$, we have $\\nu \\log r = \\log(r^\\nu) < 0$, so dividing both sides by $\\nu \\log r$ reverses the inequality to $\\frac{\\log \\tilde{F}_{\\mathcal{D},\\rho}(r^\\nu)}{\\log(r^\\nu)} \\le \\frac{\\mathbb{E}_{X_1}[\\log P_{X_2}(\\|X_1 - X_2\\|_p \\le r)]}{\\nu \\log r}$. Taking $r \\to 0^+$ (hence $r^\\nu \\to 0^+$) yields $\\nu\\, d_P(\\mathcal{D}, \\rho) \\le d_I(X)$."
+    },
+    "prop:pdd_rcq": {
+      "reference": "Proposition 2",
+      "page": 2,
+      "headline": true,
+      "summary": "The expected distortion $\\mu_L$ of a random codebook with $L$ independent codewords drawn from $\\mathcal{D}$ is at least $\\int_0^\\infty (1 - \\tilde{F}_{\\mathcal{D},\\rho}(r))^L\\, dr$, where $\\tilde{F}_{\\mathcal{D},\\rho}$ is the pairwise distortion distribution.",
+      "sketch": "Conditioned on an input $x \\in \\mathbb{R}^N$, the distortions $Y_n(x) = \\rho(x, C_n)$ for $n = 1, \\dots, L$ are i.i.d. non-negative random variables, so $P(\\min_n Y_n(x) > r) = (1 - F_Y(r; x))^L$. Applying the layer-cake identity $\\mathbb{E}[Z] = \\int_0^\\infty P(Z > r)\\, dr$ and Tonelli's theorem exchanges the expectation over $X \\sim \\mathcal{D}$ with the integral over $r > 0$, giving $\\mu_L = \\int_0^\\infty \\mathbb{E}_X[(1 - F_Y(r; X))^L]\\, dr$. By convexity of $t \\mapsto t^L$ on $[0, \\infty)$ and Jensen's inequality, $\\mathbb{E}_X[(1 - F_Y(r; X))^L] \\ge (\\mathbb{E}_X[1 - F_Y(r; X)])^L = (1 - \\tilde{F}_{\\mathcal{D},\\rho}(r))^L$, and integrating over $r \\in (0, \\infty)$ yields the lower bound."
+    },
+    "lemma:alpha": {
+      "reference": "Lemma 1",
+      "page": 3,
+      "headline": false,
+      "summary": "If the pairwise distortion distribution satisfies a power-law upper bound $\\tilde{F}_{\\mathcal{D},\\rho}(r) \\le \\beta r^\\alpha$ for $\\alpha, \\beta > 0$, then the expected $L$-codeword random quantization error is at least $\\alpha^{-1} \\beta^{-1/\\alpha} B(L+1, \\alpha^{-1})$.",
+      "sketch": "Starting from Proposition 2, $\\mu_L \\ge \\int_0^\\infty (1 - \\tilde{F}_{\\mathcal{D},\\rho}(r))^L\\, dr$. Restricting the integral of the non-negative integrand to $[0, \\beta^{-1/\\alpha}]$ where $1 - \\tilde{F}_{\\mathcal{D},\\rho}(r) \\ge 1 - \\beta r^\\alpha \\ge 0$ gives $\\mu_L \\ge \\int_0^{\\beta^{-1/\\alpha}} (1 - \\beta r^\\alpha)^L\\, dr$. Changing variables via $\\tau = \\beta r^\\alpha$ (so $r = \\beta^{-1/\\alpha} \\tau^{1/\\alpha}$ and $dr = \\alpha^{-1} \\beta^{-1/\\alpha} \\tau^{1/\\alpha - 1}\\, d\\tau$) transforms the integral into $\\alpha^{-1} \\beta^{-1/\\alpha} \\int_0^1 (1 - \\tau)^L \\tau^{1/\\alpha - 1}\\, d\\tau = \\alpha^{-1} \\beta^{-1/\\alpha} B(L+1, \\alpha^{-1})$."
+    },
+    "prop:sym": {
+      "reference": "Proposition 3",
+      "page": 3,
+      "headline": true,
+      "summary": "For a symmetric absolutely continuous density $p_X(x) = p_X(-x)$ with finite $\\mathbb{E}_{\\mathcal{D}}[p_X(X)]$ and difference-based distortion $\\rho(x,y) = f(x-y)$, the density $p_Y$ of $Y = X_1 - X_2$ attains its maximum at $p_Y(0) = \\mathbb{E}_{\\mathcal{D}}[p_X(X)]$ and $\\tilde{F}_{\\mathcal{D},\\rho}(r) \\le p_Y(0)\\, V_f(r)$.",
+      "sketch": "Because $p_X$ is symmetric, the difference $Y = X_1 - X_2$ of two independent draws has density $p_Y(y) = \\int_{\\mathbb{R}^N} p_X(x) p_X(x - y)\\, dx$, so $p_Y(0) = \\int_{\\mathbb{R}^N} p_X(x)^2\\, dx = \\mathbb{E}_{\\mathcal{D}}[p_X(X)]$. Expanding the non-negative integral $\\int_{\\mathbb{R}^N} (p_X(x) - p_X(x - y))^2\\, dx \\ge 0$ and using translation invariance of Lebesgue measure gives $p_Y(y) \\le p_Y(0)$ for all $y \\in \\mathbb{R}^N$. Integrating $p_Y$ over the sublevel set $\\{y : f(y) \\le r\\}$ yields $\\tilde{F}_{\\mathcal{D},\\rho}(r) = \\int_{f(y) \\le r} p_Y(y)\\, dy \\le p_Y(0)\\, V_f(r)$ (requiring only that $f$ is non-negative and measurable, not integrable)."
+    },
+    "cor:gaussian": {
+      "reference": "Corollary 1",
+      "page": 3,
+      "headline": true,
+      "summary": "For a zero-mean multivariate Gaussian distribution $\\mathcal{N}(0, \\Sigma)$ on $\\mathbb{R}^N$ under MSE distortion $\\rho(x,y) = \\|x-y\\|_2^2$, the expected $L$-codeword random codebook distortion satisfies $\\mu_L \\ge \\frac{8}{N} \\Gamma(N/2+1)^{2/N} \\det(\\Sigma)^{1/N} B(L+1, 2/N)$.",
+      "sketch": "For independent $X_1, X_2 \\sim \\mathcal{N}(0, \\Sigma)$, the difference $Y = X_1 - X_2$ is distributed as $\\mathcal{N}(0, 2\\Sigma)$, whose density at the origin is $p_Y(0) = (4\\pi)^{-N/2} \\det(\\Sigma)^{-1/2}$. Applying Proposition 3 to the squared Euclidean norm $f(z) = \\|z\\|_2^2$ with Euclidean ball volume $V_f(r) = \\frac{\\pi^{N/2}}{\\Gamma(N/2+1)} r^{N/2}$ yields $\\tilde{F}_{\\mathcal{D},\\rho}(r) \\le \\beta r^{N/2}$ with $\\beta = 2^{-N} \\det(\\Sigma)^{-1/2} / \\Gamma(N/2+1)$. Substituting $\\alpha = N/2$ and this $\\beta$ into Lemma 1 gives $\\alpha^{-1} \\beta^{-1/\\alpha} = \\frac{8}{N} \\Gamma(N/2+1)^{2/N} \\det(\\Sigma)^{1/N}$, establishing the bound."
+    },
+    "cor:sparse": {
+      "reference": "Corollary 2",
+      "page": 3,
+      "headline": true,
+      "summary": "Claims that for a uniformly supported $k$-sparse Gaussian vector in $\\mathbb{R}^N$ ($N \\ge 2k$) with $\\mathcal{N}(0, \\sigma^2)$ non-zero entries under MSE distortion, $\\mu_L \\ge \\frac{8\\sigma^2}{k} \\binom{N}{k} \\Gamma(k/2+1)^{2/k} B(L+1, 2/k)$. Formal audit refutes this statement as false.",
+      "sketch": "The manuscript sketch enumerates support intersections between two $k$-sparse draws $X_1, X_2$, writes $\\tilde{F}_{\\mathcal{D},\\rho}(r) \\ge \\binom{N}{k}^{-1} \\frac{\\gamma(k/2, r/4\\sigma^2)}{\\Gamma(k/2)} + O(r^{(k+1)/2})$, and applies Lemma 1 to the leading term. However, this statement is mathematically false: for $k=1$, $N=2$, $L=1$, and any $\\sigma > 0$, the exact distortion is $\\mu_1 = \\mathbb{E}[\\|X - C_1\\|_2^2] = 2\\sigma^2$, whereas the claimed lower bound evaluates to $\\frac{2\\pi}{3}\\sigma^2 \\approx 2.094\\sigma^2 > 2\\sigma^2$ (and grows as $\\binom{N}{k}$ with $N$, while $\\mu_L \\le \\mu_1 = 2k\\sigma^2$ is constant in $N$). The sketch errs by applying Lemma 1 to a small-$r$ asymptotic lower bound rather than a global upper bound on $\\tilde{F}$ (and also drops the $2/k$ exponent on $\\binom{N}{k}$)."
+    }
+  },
+  "dependencies": [
+    {
+      "claim": "lemma:alpha",
+      "prerequisite": "prop:pdd_rcq",
+      "reason": "Lemma 1 starts directly from Proposition 2's integral lower bound on expected random codebook distortion."
+    },
+    {
+      "claim": "cor:gaussian",
+      "prerequisite": "prop:sym",
+      "reason": "Corollary 1 uses Proposition 3 to upper-bound the Gaussian MSE PDD by $p_Y(0)\\,\\mathrm{Vol}_2(r^{1/2})$."
+    },
+    {
+      "claim": "cor:gaussian",
+      "prerequisite": "lemma:alpha",
+      "reason": "Corollary 1 substitutes the power-law PDD bound $\\alpha = N/2$ into Lemma 1 to obtain the closed-form Beta-function lower bound."
+    },
+    {
+      "claim": "cor:sparse",
+      "prerequisite": "lemma:alpha",
+      "reason": "Corollary 2's proof sketch invokes Lemma 1 on the small-$r$ leading term of the $k$-sparse PDD (though this invocation is invalid because Lemma 1 requires a global upper bound)."
+    }
+  ]
+}
