@@ -15,3 +15,7 @@ This file records concrete friction points, script/tooling observations, Lean fo
 ## 3. Assembly & Audit Tooling (`atlas.py assemble`)
 
 - **Silent character iteration when `assembly.statements` / `assembly.routine` is a string:** Passing `"statements": "Statements"` instead of `"statements": ["Statements"]` inside `work[label].assembly` caused `atlas.py assemble --audit` to iterate over the characters of `"Statements"` and fail with `[Errno 2] No such file or directory: '.../lean/S'`. *Actionable fix:* normalize string values to single-element lists (`[val] if isinstance(val, str) else list(val)`) or validate with an explicit type error.
+
+## 4. Hosting & Paranoid CI Configuration (`hosting.py`)
+
+- **`--github` and `--lean-ci` are mutually exclusive in `hosting.py`:** Running `hosting.py PROJECT --github OWNER/REPO --visibility public --pages --lean-ci --lean-ci-level paranoid` fails with `argument --lean-ci: not allowed with argument --github`, requiring two separate invocations (`--github ... --pages`, then `--lean-ci --lean-ci-level paranoid`). *Actionable fix:* allow `--lean-ci` / `--no-lean-ci` alongside `--github` in a single setup command so scripted and documented invocations work in one step.

@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization or Proof Atlas, please cite both the original paper and this repository."
+title: "Proof Atlas: Pairwise distortion distribution for compression and quantization (arXiv:2611.11967v1)"
+type: software
+license: MIT
+repository-code: "https://github.com/electronjoe/pdd_quantization_proof_atlas"
+url: "https://electronjoe.github.io/pdd_quantization_proof_atlas/"
+date-released: "2026-12-03"
+authors:
+  - name: "Proof Atlas Formalization Contributors"
+references:
+  - type: article
+    title: "Pairwise distortion distribution for compression and quantization"
+    authors:
+      - family-names: "Nuzman"
+        given-names: "Carl"
+      - family-names: "Chae"
+        given-names: "Jeongmin"
+      - family-names: "Mestav"
+        given-names: "Kursat Rasim"
+      - family-names: "Mitra"
+        given-names: "Urbashi"
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2611.11967v1"
+        description: "arXiv preprint (sign-corrected TeX source main_2026_v5_sign_corrected.tex)"
+    url: "https://arxiv.org/abs/2611.11967v1"

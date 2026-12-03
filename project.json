@@ -11,7 +11,7 @@
   "edition": "arXiv:2611.11967v1",
   "revision": "2611.11967v1",
   "publication": "https://arxiv.org/abs/2611.11967v1",
-  "paper_overview": "This paper introduces the pairwise distortion distribution (PDD) and its small-radius scaling exponent, the pairwise dimension (PD), generalizing the Grassberger\u2013Procaccia correlation integral from Euclidean distance to arbitrary non-negative distortion measures. It establishes two main theoretical links: (1) for power-of-norm distortions, the scaled PD lower-bounds the R\u00e9nyi information dimension (RID) and hence rate-distortion dimension; and (2) for random codebook quantization (RCQ) with L i.i.d. codewords, an integral transform of the PDD lower-bounds the expected quantization distortion. The paper then specializes the RCQ bound to power-law PDD upper bounds, symmetric absolutely continuous densities, multivariate Gaussian sources, and k-sparse Gaussian vectors. All six inventoried claims are established theoretical statements (no open conjectures); our formal audit verifies five of the six claims in Lean 4 while uncovering a mathematical counterexample refuting Corollary 2 as stated and an overly restrictive integrability hypothesis in Proposition 3.",
+  "paper_overview": "This paper introduces the pairwise distortion distribution (PDD) and its small-radius scaling exponent, the pairwise dimension (PD), generalizing the Grassberger–Procaccia correlation integral from Euclidean distance to arbitrary non-negative distortion measures. It establishes two main theoretical links: (1) for power-of-norm distortions, the scaled PD lower-bounds the Rényi information dimension (RID) and hence rate-distortion dimension; and (2) for random codebook quantization (RCQ) with L i.i.d. codewords, an integral transform of the PDD lower-bounds the expected quantization distortion. The paper then specializes the RCQ bound to power-law PDD upper bounds, symmetric absolutely continuous densities, multivariate Gaussian sources, and k-sparse Gaussian vectors. All six inventoried claims are established theoretical statements (no open conjectures); our formal audit verifies five of the six claims in Lean 4 while uncovering a mathematical counterexample refuting Corollary 2 as stated and an overly restrictive integrability hypothesis in Proposition 3.",
   "folio": {
     "short_title": "Pairwise Distortion Distribution for Compression & Quantization",
     "featured_claim": "prop:pdd_rcq",
@@ -63,13 +63,18 @@
   },
   "witness_search": "skip",
   "hosting": {
-    "decision": "pending"
+    "decision": "github",
+    "repository": "https://github.com/electronjoe/pdd_quantization_proof_atlas",
+    "visibility": "public",
+    "site": "https://electronjoe.github.io/pdd_quantization_proof_atlas/",
+    "lean_ci": "enabled",
+    "lean_ci_level": "paranoid"
   },
   "reader": "reader.json",
   "work": {
     "prop:dim_bound": {
       "status": "closed",
-      "summary": "Unconditionally proved and audited in Lean 4 (Assembly.prop_dim_bound). Uses Wu\u2013Verd\u00fa's ball-probability representation of RID, a.e. positivity of ball measures on \u211d^N, and Jensen's inequality for log.",
+      "summary": "Unconditionally proved and audited in Lean 4 (Assembly.prop_dim_bound). Uses Wu–Verdú's ball-probability representation of RID, a.e. positivity of ball measures on ℝ^N, and Jensen's inequality for log.",
       "step": "Unconditionally closed via Assembly.lean",
       "next": "Complete blind correspondence comparison and paranoid CI verification",
       "updated": "2026-12-03T23:30:52Z",
@@ -125,7 +130,7 @@
     },
     "prop:pdd_rcq": {
       "status": "closed",
-      "summary": "Unconditionally proved and audited in Lean 4 (Assembly.prop_pdd_rcq) via Tonelli's theorem, layer-cake representation for min_n \u03c1(X, C_n), product-measure independence, and Jensen's inequality for t \u21a6 t^L.",
+      "summary": "Unconditionally proved and audited in Lean 4 (Assembly.prop_pdd_rcq) via Tonelli's theorem, layer-cake representation for min_n ρ(X, C_n), product-measure independence, and Jensen's inequality for t ↦ t^L.",
       "step": "Unconditionally closed via Assembly.lean",
       "next": "Complete blind correspondence comparison and paranoid CI verification",
       "updated": "2026-12-03T23:30:52Z",
@@ -181,7 +186,7 @@
     },
     "lemma:alpha": {
       "status": "closed",
-      "summary": "Unconditionally proved and audited in Lean 4 (Assembly.lemma_alpha), composed cleanly with Proposition 2 via Assembly.lean using the substitution \u03c4 = \u03b2 r^\u03b1 and Mathlib's Euler Beta integral identity.",
+      "summary": "Unconditionally proved and audited in Lean 4 (Assembly.lemma_alpha), composed cleanly with Proposition 2 via Assembly.lean using the substitution τ = β r^α and Mathlib's Euler Beta integral identity.",
       "step": "Unconditionally closed via Assembly.lean",
       "next": "Complete blind correspondence comparison and paranoid CI verification",
       "updated": "2026-12-03T23:30:52Z",
@@ -239,7 +244,7 @@
     },
     "prop:sym": {
       "status": "closed",
-      "summary": "Unconditionally proved and audited in Lean 4 (Assembly.prop_sym), establishing p_Y(0) = E[p_X(X)], p_Y(y) \u2264 p_Y(0), and F\u0303(r) \u2264 p_Y(0) V_f(r) for any non-negative measurable f (relaxing the manuscript's overly restrictive 'integrable f' hypothesis).",
+      "summary": "Unconditionally proved and audited in Lean 4 (Assembly.prop_sym), establishing p_Y(0) = E[p_X(X)], p_Y(y) ≤ p_Y(0), and F̃(r) ≤ p_Y(0) V_f(r) for any non-negative measurable f (relaxing the manuscript's overly restrictive 'integrable f' hypothesis).",
       "step": "Unconditionally closed via Assembly.lean",
       "next": "Complete blind correspondence comparison and paranoid CI verification",
       "updated": "2026-12-03T23:30:52Z",
@@ -295,7 +300,7 @@
     },
     "cor:gaussian": {
       "status": "closed",
-      "summary": "Unconditionally proved and audited in Lean 4 (Assembly.cor_gaussian), composed with Proposition 3 and Lemma 1 via Assembly.lean using spectral diagonalization of positive-definite \u03a3, change of variables for Lebesgue measure, and Euclidean ball volumes.",
+      "summary": "Unconditionally proved and audited in Lean 4 (Assembly.cor_gaussian), composed with Proposition 3 and Lemma 1 via Assembly.lean using spectral diagonalization of positive-definite Σ, change of variables for Lebesgue measure, and Euclidean ball volumes.",
       "step": "Unconditionally closed via Assembly.lean",
       "next": "Complete blind correspondence comparison and paranoid CI verification",
       "updated": "2026-12-03T23:30:52Z",
@@ -354,8 +359,8 @@
     },
     "cor:sparse": {
       "status": "blocked",
-      "summary": "Formally refuted in Lean 4: Corollary 2 is mathematically false as stated. At k = 1, N = 2, L = 1, \u03c3 = 1 (satisfying N \u2265 2k), exact \u03bc\u2081 = 2 whereas the claimed lower bound is 2\u03c0/3 \u2248 2.094 > 2 (and grows as C(N, k) with N while \u03bc_L \u2264 \u03bc\u2081 = 2k\u03c3\u00b2 is constant in N). Proofs.cor_sparse_false proves \u00ac Statements.cor_sparse with zero sorry and standard axioms only.",
-      "step": "Formal Lean 4 counterexample audited (Proofs.cor_sparse_false : \u00ac Statements.cor_sparse)",
+      "summary": "Formally refuted in Lean 4: Corollary 2 is mathematically false as stated. At k = 1, N = 2, L = 1, σ = 1 (satisfying N ≥ 2k), exact μ₁ = 2 whereas the claimed lower bound is 2π/3 ≈ 2.094 > 2 (and grows as C(N, k) with N while μ_L ≤ μ₁ = 2kσ² is constant in N). Proofs.cor_sparse_false proves ¬ Statements.cor_sparse with zero sorry and standard axioms only.",
+      "step": "Formal Lean 4 counterexample audited (Proofs.cor_sparse_false : ¬ Statements.cor_sparse)",
       "next": "Author revision required to replace Corollary 2 with a mathematically valid bound (see Manuscript edits).",
       "updated": "2026-12-03T23:30:52Z",
       "lean": "lean/Proofs/CorSparseRefutation.lean",
@@ -382,7 +387,7 @@
       },
       "subproofs": [
         {
-          "title": "Formal counterexample refuting Corollary 2 (\u00ac Statements.cor_sparse at k = 1, N = 2, L = 1, \u03c3 = 1)",
+          "title": "Formal counterexample refuting Corollary 2 (¬ Statements.cor_sparse at k = 1, N = 2, L = 1, σ = 1)",
           "status": "checked",
           "declaration": "Proofs.cor_sparse_false",
           "audit": "evidence/audit-cor-sparse-refutation.json",
