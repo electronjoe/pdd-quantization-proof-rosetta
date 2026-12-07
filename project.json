@@ -64,9 +64,9 @@
   "witness_search": "skip",
   "hosting": {
     "decision": "github",
-    "repository": "https://github.com/electronjoe/pdd_quantization_proof_atlas",
+    "repository": "https://github.com/electronjoe/pdd-quantization-proof-rosetta",
     "visibility": "public",
-    "site": "https://electronjoe.github.io/pdd_quantization_proof_atlas/",
+    "site": "https://electronjoe.github.io/pdd-quantization-proof-rosetta/",
     "lean_ci": "enabled",
     "lean_ci_level": "paranoid"
   },

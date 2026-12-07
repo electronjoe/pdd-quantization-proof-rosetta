@@ -1,9 +1,9 @@
-# Proof Atlas: *Pairwise distortion distribution for compression and quantization*
+# Proof Rosetta: *Pairwise distortion distribution for compression and quantization*
 
-[![Verify Lean claims](https://github.com/electronjoe/pdd_quantization_proof_atlas/actions/workflows/verify-lean.yml/badge.svg)](https://github.com/electronjoe/pdd_quantization_proof_atlas/actions/workflows/verify-lean.yml)
-[![Publish Proof Atlas](https://github.com/electronjoe/pdd_quantization_proof_atlas/actions/workflows/pages.yml/badge.svg)](https://github.com/electronjoe/pdd_quantization_proof_atlas/actions/workflows/pages.yml)
+[![Verify Lean claims](https://github.com/electronjoe/pdd-quantization-proof-rosetta/actions/workflows/verify-lean.yml/badge.svg)](https://github.com/electronjoe/pdd-quantization-proof-rosetta/actions/workflows/verify-lean.yml)
+[![Publish Proof Rosetta](https://github.com/electronjoe/pdd-quantization-proof-rosetta/actions/workflows/pages.yml/badge.svg)](https://github.com/electronjoe/pdd-quantization-proof-rosetta/actions/workflows/pages.yml)
 
-**Live Proof Atlas Explorer & Dashboard:** <https://electronjoe.github.io/pdd_quantization_proof_atlas/>
+**Live Proof Rosetta Explorer & Dashboard:** <https://electronjoe.github.io/pdd-quantization-proof-rosetta/>
 **Bound Manuscript Edition:** C. Nuzman, J. Chae, K. R. Mestav, and U. Mitra, *Pairwise distortion distribution for compression and quantization*, [arXiv:2611.11967v1](https://arxiv.org/abs/2611.11967v1) (Nov 2026; bound TeX source `main_2026_v5_sign_corrected.tex`).
 
 ## Verification Manifest Summary
@@ -47,7 +47,7 @@ lake build Statements Routine Proofs Assembly Solution
 lake env leanchecker --fresh Solution
 ```
 
-To re-run the full Proof Atlas assembly audit, challenge-harness integrity check, and static site build locally:
+To re-run the full Proof Rosetta assembly audit, challenge-harness integrity check, and static site build locally:
 
 ```bash
 python3 tools/proof-atlas/scripts/atlas.py challenge . --check
@@ -58,4 +58,4 @@ python3 tools/proof-atlas/scripts/atlas.py release-check . --check
 
 ## AI-Use & Model Provenance Disclosure
 
-This Proof Atlas repository—including the Lean 4 statement formalizations, proofs, formal counterexample refutation, blind correspondence readings, and manuscript-edit analyses—was produced with AI assistance using **Gemini 4 Neon (High)** orchestrating the `build-proof-atlas` skill. Every formal theorem and counterexample is independently kernel-checked by Lean 4 (`v4.33.1`) and re-verified on GitHub Actions in offline `paranoid` CI mode; all prose explanations, plain-English summaries, and correspondence assessments remain outside Lean's kernel check and are explicitly marked for author review where applicable.
+This Proof Rosetta repository—including the Lean 4 statement formalizations, proofs, formal counterexample refutation, blind correspondence readings, and manuscript-edit analyses—was produced with AI assistance using **Gemini 4 Neon (High)** orchestrating the `build-proof-atlas` skill. Every formal theorem and counterexample is independently kernel-checked by Lean 4 (`v4.33.1`) and re-verified on GitHub Actions in offline `paranoid` CI mode; all prose explanations, plain-English summaries, and correspondence assessments remain outside Lean's kernel check and are explicitly marked for author review where applicable.

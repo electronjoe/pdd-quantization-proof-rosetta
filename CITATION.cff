@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-message: "If you use this Lean 4 formalization or Proof Atlas, please cite both the original paper and this repository."
-title: "Proof Atlas: Pairwise distortion distribution for compression and quantization (arXiv:2611.11967v1)"
+message: "If you use this Lean 4 formalization or Proof Rosetta, please cite both the original paper and this repository."
+title: "Proof Rosetta: Pairwise distortion distribution for compression and quantization (arXiv:2611.11967v1)"
 type: software
 license: MIT
-repository-code: "https://github.com/electronjoe/pdd_quantization_proof_atlas"
-url: "https://electronjoe.github.io/pdd_quantization_proof_atlas/"
+repository-code: "https://github.com/electronjoe/pdd-quantization-proof-rosetta"
+url: "https://electronjoe.github.io/pdd-quantization-proof-rosetta/"
 date-released: "2026-12-03"
 authors:
-  - name: "Proof Atlas Formalization Contributors"
+  - name: "Proof Rosetta Formalization Contributors"
 references:
   - type: article
     title: "Pairwise distortion distribution for compression and quantization"
